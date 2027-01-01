@@ -72,8 +72,8 @@
   };
   if(saved||!canWait){finish(true);return}
   add(6);
-  counted(document.fonts.load('615 52px Outfit','ESD_Episode'),6);
-  counted(document.fonts.load('520 16px "Noto Sans SC"','关于我'),6);
+  counted(document.fonts.load('530 18px Outfit','ESD_Episode'),6);
+  counted(document.fonts.load('470 17px "Glow Sans SC"','关于我'),6);
   counted(document.querySelector('.playground img')?.decode?.(),5);
   counted(boot.model,28);
   counted(image('art/arena-start.webp'),4);

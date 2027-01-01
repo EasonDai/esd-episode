@@ -70,7 +70,11 @@
     document.title = label('ESD_Episode — EasonDai','ESD_Episode — EasonDai 的个人杂志');
     lang.textContent = label('中文','EN');
     lang.setAttribute('aria-label',label('切换为中文','Switch to English'));
-    for (const [el,en,zh] of translations) el.textContent = label(en,zh);
+    for(const [el,en,zh] of translations){
+      const word=label(en,zh);
+      if(window.episodeName&&word.includes('EasonDai'))episodeName(el,word);
+      else el.textContent=word;
+    }
     for (const [el,en,zh] of names) el.setAttribute('aria-label',label(en,zh));
     for (const link of all('[data-local],[data-profile]')) {
       const dest=new URL(link.href);
@@ -170,6 +174,7 @@
       const duration=ride ? 6650 : turnTime[target.id]
         ? turnTime[target.id]*(.4+.6*Math.min(1,length))
         : clamp(310+length*100,340,485);
+      window.EpisodeEntry?.ride?.(true);
       navigation={from:scrollY,delta,duration,start:performance.now(),ride};
     }
     wake();
@@ -187,7 +192,9 @@
     });
   }
   addEventListener('popstate',()=>{navigation=null;previous=0;wake()});
-  function interrupt(event) {if(!event.defaultPrevented) navigation=null}
+  function interrupt(event) {
+    if(!event.defaultPrevented&&navigation){navigation=null;window.EpisodeEntry?.ride?.(false)}
+  }
   for (const evt of ['wheel','pointerdown','touchstart','keydown']) window.addEventListener(evt,interrupt,{passive:true});
 
   // The canvases share a clock. Each stage is initialized near the viewport
@@ -587,15 +594,15 @@
       const {from,delta,duration,start,ride}=navigation;
       const t=range(0,duration,now-start);
       scrollTo(0,from+delta*(ride?mix(ease(t),t,.46):ease(t)));
-      if (t>=1) navigation=null;
+      if (t>=1) {navigation=null;window.EpisodeEntry?.ride?.(false)}
     }
-    const height=innerHeight;
+    const height=window.EpisodeEntry?.height||innerHeight;
     const velocity=tracker.sample(scrollY,elapsed,height,paused);
     const heroRect=hero.getBoundingClientRect();
     const titleRect=manifesto.getBoundingClientRect();
     const benchRect=bench.getBoundingClientRect();
     const flightRect=flight.getBoundingClientRect();
-    const docked=scrollY>Math.max(104,innerHeight*.18);
+    const docked=scrollY>Math.max(104,height*.18);
     root.classList.toggle('scrolled',docked);
     let next=Boolean(navigation || velocity);
     if (latestInput && halo.instance && !paused) {
@@ -633,7 +640,9 @@
   }
 
   window.addEventListener('scroll',wake,{passive:true});
-  window.addEventListener('resize',measure,{passive:true});
+  if(window.EpisodeEntry){
+    root.addEventListener('episode:fit',()=>{measure();choreography?.refresh()});
+  }else window.addEventListener('resize',measure,{passive:true});
   window.addEventListener('pageshow',measure);
   window.addEventListener('blur',resetPointer);
   document.addEventListener('visibilitychange',()=>{

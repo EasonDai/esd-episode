@@ -16,7 +16,11 @@
   function stored(){try{return localStorage.getItem('episode.language')}catch{return null}}
   function apply(cn){
     html.lang=cn?'zh-CN':'en';
-    for(const [el,en,zh]of copy)el.textContent=cn?zh:en;
+    for(const [el,en,zh]of copy){
+      const text=cn?zh:en;
+      if(window.episodeName&&text.includes('EasonDai'))episodeName(el,text);
+      else el.textContent=text;
+    }
     for(const [el,en,zh]of names)el.setAttribute('aria-label',cn?zh:en);
     if(lang){
       lang.textContent=cn?'EN':'中文';

@@ -1,5 +1,5 @@
 /* Card stock and an optical rather than an emoji suit. */
-.face-ink{display:block;width:100%;height:auto;overflow:visible;font-family:"DM Sans",sans-serif;font-weight:660;letter-spacing:0}
+.face-ink{display:block;width:100%;height:auto;overflow:visible;font-family:var(--episode-type);font-weight:660;letter-spacing:0}
 .face-ink .mini-face{display:none}
 .playing-card{color:#142136;transition:transform .36s var(--ease),box-shadow .42s var(--ease)}
 .playing-card.warm{color:#c72e27}

@@ -15,7 +15,7 @@ p:lang(zh-CN){line-height:1.63;letter-spacing:0}
 .achievement h2{font-size:clamp(17px,1.46vw,27px);letter-spacing:-.016em}
 .achievement h2 span{font-weight:410;margin-left:.32em}
 .record{display:flex;align-items:baseline;gap:.62em;margin:.84em 0 1.05em}
-.record strong{font:610 min(6.74vw,101px)/1.08 "DM Sans",sans-serif;letter-spacing:-.079em}
+.record strong{font:610 min(6.74vw,101px)/1.08 var(--episode-type);letter-spacing:-.079em}
 .record small{font:510 1em/1.28 var(--type);margin-right:.93em;white-space:nowrap}
 .record strong:nth-child(3),.record small:last-child{color:#eaff76}
 .result{font-size:clamp(20px,1.74vw,29px);font-weight:560;margin-bottom:.52em}
@@ -37,7 +37,7 @@ li span{color:#494b45}
 .extras p,.school p{margin-top:.72em}
 .school{grid-template-columns:19fr 77fr}
 .school img{display:block;width:115%;margin-left:-12%;height:auto;mix-blend-mode:multiply}
-.school h2{font:italic 400 clamp(25px,2.8vw,47px)/1.15 Baskerville,"Times New Roman",serif}
+.school h2{font:italic 400 clamp(25px,2.8vw,47px)/1.15 var(--episode-type)}
 @media screen and (max-width:890px){
  .intro{grid-template-columns:1fr;gap:1.22em}
  .intro>p{max-width:28em}

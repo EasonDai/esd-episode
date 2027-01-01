@@ -8,7 +8,7 @@
 #vex :focus-visible{outline-color:var(--signal)}
 .rubric{font-size:clamp(15px,1.3vw,29px);display:flex;align-items:center;gap:.6em;letter-spacing:-.01em}
 .rubric i{height:1px;width:2.5em;background:currentColor}
-#vex-title{font:590 min(12.5vw,22svh)/1 "DM Sans",sans-serif;letter-spacing:-.086em;margin:3.8vw 0 3.5vw -.05em}
+#vex-title{font:590 min(12.5vw,22svh)/1 var(--episode-type);letter-spacing:-.086em;margin:3.8vw 0 3.5vw -.05em}
 #vex-title span{display:block}
 #vex-title span:first-child{white-space:nowrap;font-variant-numeric:lining-nums}
 #vex-title small{font:560 .236em/1 var(--reading);letter-spacing:-.032em;margin-left:.43em}
@@ -30,7 +30,7 @@
 #route-seek::-webkit-slider-thumb{appearance:none;width:17px;height:17px;border-radius:100%;background:var(--signal);box-shadow:0 0 8px #f5ffbf55;transition:scale .25s var(--ease)}
 #route-seek::-moz-range-thumb{background:var(--signal);border:0;width:17px;height:17px;border-radius:100%}
 #route-seek:active::-webkit-slider-thumb{scale:1.23}
-#run-time{font:540 clamp(17px,1.58vw,32px)/1 "DM Sans",sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3.8em}
+#run-time{font:540 clamp(17px,1.58vw,32px)/1 var(--episode-type);font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;min-width:3.8em}
 .route-marks{justify-content:space-between;gap:1vw;margin-top:.3em}
 .route-marks button{gap:.5em;min-height:44px;letter-spacing:-.01em}
 .route-marks b{font-weight:480;color:#becfff}
@@ -47,7 +47,7 @@
 .study-lines h3{margin:0;font:520 clamp(16px,1.5vw,32px)/1.36 var(--reading)}
 .study-lines p{max-width:36em;font:480 clamp(18px,1.86vw,40px)/1.32 var(--reading);letter-spacing:-.02em;text-wrap:pretty}
 .study-lines p:lang(zh-CN){line-height:1.55;letter-spacing:-.01em;font-size:clamp(18px,1.62vw,38px)}
-.study-lines>div:first-child p{font:italic 400 3.28vw/1.05 Baskerville,"Times New Roman",serif;letter-spacing:-.036em}
+.study-lines>div:first-child p{font:italic 400 3.28vw/1.05 var(--episode-type);letter-spacing:-.036em}
 #learning>.profile-link{align-self:flex-start;margin-top:1.2vw}
 @media(max-width:1060px){
   .direct{gap:1.62vw;font-size:14px}

@@ -17,7 +17,10 @@
       const root=document.documentElement,net=navigator.connection;
       const cover=!location.hash||location.hash==='#top';
       const save=!!net?.saveData||/2g$/.test(net?.effectiveType||'');
-      const boot=window.EpisodeEntry={cover,save};
+      const height=Math.round(window.visualViewport?.height||innerHeight);
+      const boot=window.EpisodeEntry={cover,save,height};
+      root.classList.add('handset');
+      root.style.setProperty('--leaf-h',height+'px');
       if(!cover||save||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
       try{if(sessionStorage.getItem('episode.cover.v2'))return}catch{}
       root.classList.add('unpacking');
@@ -35,21 +38,22 @@
       names.forEach(n=>addEventListener(n,leave,{passive:true}));
     })();
   </script>
-  <script defer src="arrival.js"></script>
-  <link rel="preload" href="vendor/outfit.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="vendor/type.css">
-  <link rel="stylesheet" href="vendor/instrument-sans.css">
-  <link rel="stylesheet" href="studio.css?v=2">
+  <script defer src="arrival.js?v=3"></script>
+  <link rel="preload" href="vendor/outfit.woff2?v=3" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/type.css?v=3">
+  <script defer src="nameplate.js"></script>
+  <link rel="stylesheet" href="studio.css?v=3">
   <link rel="stylesheet" href="lab.css">
   <link rel="stylesheet" href="art/covers.css">
-  <link rel="stylesheet" href="episode.css?v=2">
-  <link rel="stylesheet" href="features.css">
-  <link rel="stylesheet" href="deck.css?v=2">
-  <link rel="stylesheet" href="viewer.css?v=2">
-  <link rel="stylesheet" href="issues.css?v=2">
+  <link rel="stylesheet" href="episode.css?v=3">
+  <link rel="stylesheet" href="features.css?v=3">
+  <link rel="stylesheet" href="deck.css?v=3">
+  <link rel="stylesheet" href="viewer.css?v=3">
+  <link rel="stylesheet" href="issues.css?v=3">
   <link rel="stylesheet" href="imprint.css?v=2">
   <link rel="stylesheet" href="binding.css">
-  <link rel="stylesheet" href="math.css?v=2">
+  <link rel="stylesheet" href="math.css?v=3">
+  <link rel="stylesheet" href="pocket.css">
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/Flip.min.js"></script>
@@ -60,19 +64,19 @@
   <script defer src="vendor/rapier.js"></script>
   <script defer src="objects.js?v=2"></script>
   <script defer src="motion.js"></script>
-  <script defer src="wake.js?v=2"></script>
-  <script defer src="surfaces.js"></script>
-  <script defer src="playground.js?v=2"></script>
+  <script defer src="wake.js?v=3"></script>
+  <script defer src="surfaces.js?v=3"></script>
+  <script defer src="playground.js?v=3"></script>
   <script defer src="fold.js?v=2"></script>
   <script defer src="flight.js?v=2"></script>
   <script defer src="choreography.js?v=2"></script>
   <script defer src="finish.js?v=2"></script>
-  <script defer src="studio.js?v=2"></script>
+  <script defer src="studio.js?v=3"></script>
   <script defer src="art/nave.js?v=2"></script>
   <script defer src="art/covers.js?v=2"></script>
   <script defer src="dealer.js"></script>
   <script defer src="trick.js"></script>
-  <script defer src="episode.js"></script>
+  <script defer src="episode.js?v=3"></script>
   <script defer src="art/route.js"></script>
   <script defer src="art/drives.js"></script>
   <script defer src="field.js"></script>
@@ -80,13 +84,14 @@
   <script defer src="route.js?v=2"></script>
   <script defer src="curves.js?v=2"></script>
   <script defer src="math.js"></script>
-  <script defer src="binding.js"></script>
+  <script defer src="binding.js?v=3"></script>
+  <script defer src="pocket.js"></script>
 </head>
 <body>
   <div id="first-print">
     <div aria-hidden="true" class="leaf"><i class="empty-set"></i></div>
     <div aria-hidden="true" class="leaf"><i class="empty-set"></i></div>
-    <div class="load-byline">ESD_Episode</div>
+    <div class="load-byline"><strong class="name-ink">ESD_Episode</strong></div>
     <div class="load-foot">
       <button type="button" id="early"><span lang="zh-CN">直接进入</span><span lang="en">Skip intro</span> ↘</button>
       <output id="loaded" aria-live="off">0%</output>
@@ -112,7 +117,7 @@
         </nav>
       </header>
       <div class="lockup">
-        <h1 aria-label="ESD_Episode" class="ts-title"><span aria-hidden="true">ESD_<wbr>Episode</span></h1>
+        <h1 aria-label="ESD_Episode" class="ts-title"><span aria-hidden="true"><strong class="name-ink">ESD_Episode</strong></span></h1>
         <p><span data-cn="我是 EasonDai。我和 AI 一起做游戏、">I'm EasonDai. I work with AI to build games,</span>
           <span data-cn="设计网站，也给机器人写程序。">design websites and program robots.</span></p>
         <div class="cover-actions">
@@ -130,10 +135,10 @@
       </div>
       <div class="playground">
         <picture aria-hidden="true">
-          <source media="(max-aspect-ratio: 2/3)" srcset="art/hero-portrait.webp?v=2">
-          <source media="(orientation:portrait)" srcset="art/hero-medium.webp?v=2">
-          <source media="(pointer:coarse), (max-height:539px)" srcset="art/hero-wide.webp?v=2">
-          <img class="cover" src="art/hero-landscape.webp?v=2" alt="" fetchpriority="high">
+          <source media="(max-aspect-ratio: 2/3)" srcset="art/hero-portrait.webp?v=3">
+          <source media="(orientation:portrait)" srcset="art/hero-medium.webp?v=3">
+          <source media="(pointer:coarse), (max-height:539px)" srcset="art/hero-wide.webp?v=3">
+          <img class="cover" src="art/hero-landscape.webp?v=3" alt="" fetchpriority="high">
         </picture>
         <canvas id="toys" role="button" tabindex="0" aria-label="Move the symbols. Click or press Enter to scatter and recolor them." data-label="拨动空集符号，轻点或按回车键让它们散开并换色。"></canvas>
       </div>
@@ -170,14 +175,14 @@
             <span class="plastic">
               <span class="pass-a">
                 <i class="slot"></i>
-                <span class="pass-top">ESD_Episode <b>CN / NJ</b></span>
+                <span class="pass-top"><strong class="name-ink">ESD_Episode</strong> <b>CN / NJ</b></span>
                 <span class="pass-logo"></span>
-                <span class="pass-name">EasonDai</span>
+                <span class="pass-name"><strong class="name-ink dai">EasonDai</strong></span>
                 <span class="pass-line"><b data-cn="高中生">Student</b><i class="code"></i></span>
               </span>
               <span class="pass-b">
                 <i class="slot"></i>
-                <span class="pass-top">ESD_Episode <b>01 / 01</b></span>
+                <span class="pass-top"><strong class="name-ink">ESD_Episode</strong> <b>01 / 01</b></span>
                 <span class="pass-topics">AI<br>Games<br>Design<br>Magic</span>
                 <span class="pass-line">Nanjing<i class="empty-set"></i></span>
               </span>
@@ -201,6 +206,7 @@
         </div>
         <a class="rank-link" href="https://events.vex.com/zh-CN/robot-competitions/vex-robotics-competition/virtualSkillsStandings" target="_blank" rel="noreferrer"><span data-cn="官方榜单 · Middle School 组 · 18559A">Standings · Middle School · 18559A</span><i class="arrow diagonal"></i></a>
       </div>
+      <button type="button" id="show-run" aria-haspopup="dialog" aria-controls="run-book"><span data-cn="调试与排名">Run notes</span><i class="arrow" aria-hidden="true"></i></button>
       <figure class="replay" data-scene="arena" data-engine="poster">
         <div class="views">
           <div role="group" aria-label="Camera" data-label="选择视角">
@@ -530,11 +536,15 @@
         <button id="copy" aria-live="polite" data-cn="复制邮箱">Copy email</button>
       </div>
       <nav class="issue-links" aria-label="Cover" data-label="封面">
-        <span class="sign-off">EasonDai</span>
+        <span class="sign-off"><strong class="name-ink dai">EasonDai</strong></span>
         <a href="#top" class="back"><span data-cn="回到封面">Cover</span><i class="arrow up"></i></a>
       </nav>
     </footer>
   </main>
+  <dialog id="run-book" aria-labelledby="notes-title">
+    <header><h2 id="notes-title" data-cn="调试与排名">Run notes</h2><button type="button" data-cn="关闭">Close</button></header>
+    <div class="notes-body"></div>
+  </dialog>
   <canvas id="wake" aria-hidden="true"></canvas>
   <dialog id="imprint" aria-label="Shape a mark" data-label="捏个标志">
     <button class="stamp-close close" data-close aria-label="Close" data-label="关闭" autofocus><i></i></button>

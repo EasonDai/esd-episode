@@ -156,17 +156,30 @@
   // events on touch screens, so follow a single finger passively instead.
   function connect(move,leave,reset){
     let previous=scrollY;
+    let startX=0,startY=0,startScroll=0,panning=false;
     const passive={passive:true};
     const point=e=>{if(e.isPrimary&&e.pointerType!=='touch')move(e)};
     function touch(e){
       if(e.touches.length!==1){reset();return}
       const {clientX,clientY}=e.touches[0];
+      // Browsers also cancel pointer events during horizontal glides.
+      // Only a vertical gesture or a moving page hands off to scrolling.
+      if(e.type==='touchstart'){
+        startX=clientX;startY=clientY;startScroll=scrollY;panning=false;
+      }else{
+        if(panning)return;
+        const dy=Math.abs(clientY-startY);
+        if(Math.abs(startScroll-scrollY)>3||(dy>7&&dy>Math.abs(clientX-startX))){
+          panning=true;reset();return;
+        }
+      }
       move({clientX,clientY,timeStamp:e.timeStamp,isPrimary:true,buttons:1,
             target:document.elementFromPoint(clientX,clientY),pointerType:'touch'});
     }
     for(const name of ['pointerdown','pointermove'])addEventListener(name,point,passive);
     for(const name of ['touchstart','touchmove'])addEventListener(name,touch,passive);
-    for(const name of ['touchend','touchcancel'])addEventListener(name,leave,passive);
+    addEventListener('touchend',leave,passive);
+    addEventListener('touchcancel',reset,passive);
     document.documentElement.addEventListener('pointerleave',e=>{if(e.pointerType!=='touch')leave()});
     addEventListener('scroll',()=>{
       if(Math.abs(scrollY-previous)>innerHeight*.41)reset();

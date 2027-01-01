@@ -165,7 +165,7 @@
     ctx.save();
     const font=unit*.31;
     ctx.fillStyle='#111526';ctx.translate(w*.492,h*.535);ctx.rotate(-.115);
-    ctx.font='675 '+font+'px "Instrument Sans",sans-serif';
+    ctx.font='675 '+font+'px Outfit,sans-serif';
     ctx.letterSpacing=(-.074*font)+'px';
     ctx.textBaseline='middle';ctx.textAlign='center';
     const glyph='Episode';

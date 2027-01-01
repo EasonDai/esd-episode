@@ -10,7 +10,7 @@ h1:lang(zh-CN){font-size:min(5.55vw,10.75svh);font-weight:670;letter-spacing:-.0
 .index{grid-area:index}
 .contents{border-top:1px solid #17181747}
 .contents button{display:flex;align-items:center;gap:.96em;position:relative;width:100%;min-height:max(47px,4.36vw);border-bottom:1px solid #17181747;color:#686961;text-align:left;font-weight:540;font-size:clamp(18px,1.84vw,43px);letter-spacing:-.037em;transition:color .26s}
-.contents b,.count{font:500 .59em "DM Sans",sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.contents b,.count{font:500 .59em var(--episode-type);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
 .contents button[aria-selected="true"],.contents button:hover{color:var(--ink)}
 .contents button:after{content:"";margin-left:auto;width:.5em;height:.5em;border-radius:50%;background:var(--blue);transform:scale(0);transition:transform .42s var(--ease)}
 .contents button:nth-child(2):after{background:#df431c}
@@ -53,11 +53,11 @@ h1:lang(zh-CN){font-size:min(5.55vw,10.75svh);font-weight:670;letter-spacing:-.0
 .front{transform:translateZ(.45px);color:#bc261c}
 .back{transform:rotateY(180deg) translateZ(.45px);background:#fff5de url(art/card-back.svg) center/100% 100%}
 .side:after{content:"";position:absolute;inset:0;background:linear-gradient(114deg,transparent 38%,#fffaeba6 49%,transparent 62%) var(--shine,95%) 0/340% 100%;mix-blend-mode:screen}
-.ace .face-ink{display:block;width:100%;font:660 1em "DM Sans",sans-serif;letter-spacing:0}
+.ace .face-ink{display:block;width:100%;font:660 1em var(--episode-type);letter-spacing:0}
 .ace .mini-face{display:none}
 .crest{height:100%;display:grid;align-content:center;justify-items:center;position:relative;gap:1.8cqmin;color:#183e31}
 .crest img{display:block;width:83%;height:auto;mix-blend-mode:multiply}
-.crest span{font:500 2cqmin Georgia,serif}
+.crest span{font:500 2cqmin var(--episode-type)}
 .crest:before,.crest:after{content:"";position:absolute;top:7%;left:9%;width:9%;aspect-ratio:1.14;background:#123630;mask:var(--symbol) center/contain no-repeat}
 .crest:after{inset:auto 9% 7% auto}
 .ruler{display:flex;align-items:center;gap:1.44em;padding-block:.5em 0;font-size:var(--hint);min-height:52px}

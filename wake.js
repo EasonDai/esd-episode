@@ -221,7 +221,10 @@
         strength=prior=0;
         return;
       }
-      strength=hit.power*scale;
+      // Keep a fine ripple visible at finger speeds on the smaller grid.
+      // Fade this boost out for fast swipes and retain the image mask.
+      const finger=mobile ? 1 + .78*(1-ScrollMotion.smooth(.16,.50,hit.power)) : 1;
+      strength=hit.power*finger*scale;
       if(hit.distance>.36 && strength>.018){
         dirty=true;
         remaining=Math.max(remaining,.55+1.31*ScrollMotion.smooth(.12,.72,strength));

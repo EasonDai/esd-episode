@@ -35,13 +35,21 @@
     if(!stopped)g.to(hinge,{rotationX:0,duration:.37,overwrite:'auto'});
     drag?.update();
   }
+  const touch=!!window.EpisodeEntry;
+  function face(){
+    if(!touch)return;
+    const angle=g?Number(g.getProperty(hinge,'rotationY')):(turned?180:0);
+    const side=Math.cos(angle*Math.PI/180)<0?'back':'front';
+    if(pass.dataset.side!==side)pass.dataset.side=side;
+  }
+  face();
   function togglePass(){
     turned=!turned;
     pass.setAttribute('aria-pressed',String(turned));
     if(g){
       flip?.kill();
-      flip=g.to(hinge,{rotationY:turned?180:0,rotationZ:0,duration:still()?0:.78,ease:'power3.inOut'});
-    }else hinge.style.transform='rotateY('+(turned?180:0)+'deg)';
+      flip=g.to(hinge,{rotationY:turned?180:0,rotationZ:0,duration:still()?0:.78,ease:'power3.inOut',onUpdate:face,onComplete:face});
+    }else{hinge.style.transform='rotateY('+(turned?180:0)+'deg)';face()}
   }
   // The hand-made transfer lands on the same object that can be dragged or flipped.
   document.addEventListener('episode:front',()=>{
@@ -49,6 +57,7 @@
       turned=false;flip?.kill();
       pass.setAttribute('aria-pressed','false');
       if(g)g.set(hinge,{rotationY:0});else hinge.style.transform='';
+      face();
     }
     clearTimeout(rest);settle();
   });
@@ -67,7 +76,7 @@
     }
     InertiaPlugin.track(pass,'x,y');
     drag=Draggable.create(pass,{
-      type:'x,y',minimumMovement:4,edgeResistance:.84,dragClickables:true,allowNativeTouchScrolling:false,
+      type:touch?'x':'x,y',minimumMovement:touch?8:4,edgeResistance:.84,dragClickables:true,allowNativeTouchScrolling:touch,
       onPress(){
         clearTimeout(rest);
         this.applyBounds({minX:-space.clientWidth*.34,maxX:space.clientWidth*.34,minY:-space.clientHeight*.12,maxY:space.clientHeight*.18});
@@ -76,7 +85,7 @@
       onDrag(){
         const rotation=clamp(this.x/space.clientWidth*82-7,-40,38);
         g.set(pass,{rotation});
-        g.set(hinge,{rotationX:clamp(this.y/space.clientHeight*43,-15,18)});
+        g.set(hinge,{rotationX:touch?clamp(-this.x/space.clientWidth*17,-7,7):clamp(this.y/space.clientHeight*43,-15,18)});
         drawStrap();
       },
       onDragEnd:fling,

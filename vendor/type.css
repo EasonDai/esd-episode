@@ -1,6 +1,24 @@
-/* Locally served variable subsets. Only the Latin font owns Western
-   punctuation and numerals. See the adjacent OFL notices. */
-@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url("outfit.woff2") format("woff2")}
-@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-sans-sc.woff2") format("woff2");unicode-range:U+2018-201D,U+3000-303F,U+3400-9FFF,U+FF01-FF60}
-@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200 900;font-display:swap;src:url("noto-serif-sc.woff2") format("woff2");unicode-range:U+3000-303F,U+3400-9FFF,U+FF01-FF60}
-:root{--episode-name:Outfit,"Instrument Sans","DM Sans",sans-serif;--episode-cn:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--episode-song:"Noto Serif SC","Songti SC",STSong,"Noto Serif CJK SC",serif}
+/* Serving only the characters used in this edition. The personal wordmarks
+   use the installed Futura face, with two fixed graphics as a fallback. */
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url('outfit.woff2?v=3') format('woff2')}
+@font-face{font-family:"Glow Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url('glow-text.woff2') format('woff2');unicode-range:U+2018-201D,U+3000-303F,U+3400-9FFF,U+FF01-FF60}
+@font-face{font-family:"Glow Display";font-style:normal;font-weight:100 900;font-display:swap;src:url('glow-bold.woff2') format('woff2');unicode-range:U+3000-303F,U+3400-9FFF,U+FF01-FF60}
+@font-face{font-family:"Episode Speed";font-style:normal;font-weight:100 900;font-display:swap;src:url('episode-speed.woff2') format('woff2');unicode-range:U+3400-9FFF}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200 900;font-display:swap;src:url('noto-serif-sc.woff2?v=3') format('woff2');unicode-range:U+3000-303F,U+3400-9FFF,U+FF01-FF60}
+:root{
+  --episode-name:Futura,"Futura Medium",Outfit,sans-serif;
+  --episode-cn:"Glow Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --episode-song:Outfit,"Noto Serif SC","Songti SC",STSong,"Noto Serif CJK SC",serif;
+  --episode-type:Outfit,var(--episode-cn);
+  --episode-display:Outfit,"Glow Display",var(--episode-cn);
+}
+html body .name-ink{font-family:var(--episode-name);font-weight:500;font-style:normal;letter-spacing:-.041em;white-space:nowrap;font-synthesis:none}
+html[data-name-art] body .name-ink{
+  display:inline-block;vertical-align:-.296em;width:5.6333em;height:1.16em;
+  background:currentColor;overflow:hidden;white-space:nowrap;text-indent:150%;
+  --picture:url('../art/name-episode.webp');mask:var(--picture) center/100% 100% no-repeat;
+  -webkit-mask:var(--picture) center/100% 100% no-repeat;
+}
+html[data-name-art] body .name-ink.dai{width:4.037em;--picture:url('../art/name-eason.webp')}
+@media print{html[data-name-art] body .name-ink{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@media(forced-colors:active){html[data-name-art] body .name-ink{display:inline;mask:none;-webkit-mask:none;text-indent:0;background:none}}

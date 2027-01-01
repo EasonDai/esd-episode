@@ -20,9 +20,13 @@ Rapier — see vendor/rapier.LICENSE.txt
 DM Sans — see vendor/dm-sans.LICENSE.txt
 Instrument Sans — see vendor/OFL.txt
 Outfit — see vendor/outfit.LICENSE.txt
+Glow Sans SC (Regular and Bold subsets) — see vendor/glow-sans.LICENSE.txt
+Episode Speed (renamed subset of Smiley Sans) — see vendor/episode-speed.LICENSE.txt
+The two signature illustrations read ESD_Episode and EasonDai. Futura
+is requested locally as an installed family. No Futura font is bundled.
 Noto Sans SC — see vendor/noto-sans-sc.LICENSE.txt
 Noto Serif SC — see vendor/noto-serif-sc.LICENSE.txt
-These variable web subsets are from the respective google/fonts OFL families.
+The Outfit and Noto variable subsets use the google/fonts OFL releases.
 OGL 1.0.11, Nathan Gordon, Unlicense
 https://github.com/oframe/ogl • https://unlicense.org/
 

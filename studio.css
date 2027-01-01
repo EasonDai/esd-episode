@@ -1,9 +1,3 @@
-@font-face {
-  font-family: "DM Sans";
-  src: url(vendor/dm-sans.woff2) format("woff2");
-  font-weight: 100 1000;
-  font-display: swap;
-}
 :root {
   --paper: #f2f2ee;
   --ink: #121315;
@@ -13,7 +7,7 @@
   --radius: clamp(14px, 1.65vw, 32px);
   --tap: clamp(45px, 3.5vw, 64px);
   --ease: cubic-bezier(.2,.8,.17,1);
-  font: 480 clamp(14px,1.07vw,20px)/1.25 "DM Sans",var(--episode-cn);
+  font: 480 clamp(14px,1.07vw,20px)/1.25 var(--episode-type);
   background: var(--paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;

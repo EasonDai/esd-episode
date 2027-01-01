@@ -15,9 +15,9 @@
 .math-key i,.math-figure>i{width:3.1em;height:1px;background:currentColor;display:inline-block;opacity:.6}
 #math-title{margin:.25em 0 .24em -.045em;font:600 min(8.75vw,17svh)/1 var(--reading);letter-spacing:-.07em;white-space:nowrap}
 #math-title:lang(zh-CN){font-size:min(10.35vw,18svh);font-weight:625;letter-spacing:-.052em;margin:.315em 0 .28em -.056em}
-#math-title b{display:block;font:italic 1.035em/.91 Baskerville,"Times New Roman",serif;letter-spacing:-.067em}
+#math-title b{display:block;font:italic 1.035em/.91 var(--episode-type);letter-spacing:-.067em}
 #math-title b:empty{display:none}
-.equations{font:400 clamp(21px,min(2.1vw,4svh),49px)/1.13 Baskerville,"Times New Roman",serif;letter-spacing:-.025em;color:#565450}
+.equations{font:400 clamp(21px,min(2.1vw,4svh),49px)/1.13 var(--episode-type);letter-spacing:-.025em;color:#565450}
 .equations i:first-child{display:inline-block;width:.55em}
 .math-entry,.math-source{display:inline-flex;gap:.9em;min-height:44px;align-items:center;font-weight:560;font-size:clamp(14px,1.15vw,29px);margin-top:max(10px,2.7svh)}
 .math-entry{margin-top:max(23px,5svh)}
@@ -26,10 +26,10 @@
 .math-place{font-weight:530;font-size:clamp(18px,min(2.4vw,3.4svh),52px);letter-spacing:-.05em;margin-top:5.3svh}
 .math-result{display:flex;font:575 min(21.7vw,36svh)/.84 var(--reading);letter-spacing:-.092em;align-items:flex-start;margin:.035em 0 .111em -.043em;font-variant-numeric:lining-nums}
 .math-result b{font:inherit;letter-spacing:inherit;display:block}
-.math-result span{font:italic .595em/1 Baskerville,"Times New Roman",serif;margin-left:.072em;letter-spacing:-.072em;color:#85e8ff}
+.math-result span{font:italic .595em/1 var(--episode-type);margin-left:.072em;letter-spacing:-.072em;color:#85e8ff}
 .tmc .math-result span{font-size:.493em;margin-left:.16em;color:#c94713}
 .math-name{font-weight:560;font-size:clamp(23px,min(3.13vw,5svh),78px);letter-spacing:-.047em;line-height:1.12;display:flex;align-items:baseline;gap:.58em}
-.math-name em{font:italic 1em/1 Baskerville,"Times New Roman",serif;color:#aac9ec}
+.math-name em{font:italic 1em/1 var(--episode-type);color:#aac9ec}
 .awards h3{margin:0 0 .39em -.042em;letter-spacing:-.069em;font-size:min(6.6vw,11svh);font-weight:590;line-height:1.08}
 .gold{list-style:none;margin:0;padding:0}
 .gold li,.bpa{display:grid;grid-template-columns:40fr 60fr auto;align-items:center;gap:.54em;min-height:clamp(36px,6.42svh,112px);font-size:clamp(14px,min(1.3vw,2.33svh),28px);border-top:1px solid #fff3b04a;letter-spacing:-.02em}

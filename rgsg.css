@@ -1,5 +1,5 @@
 /* Field photographs and screen proofs for the school store. */
-:root{--paper:#f6f4ed;--ink:#182b22;--wine:#853624;--line:1px solid #1e342c4f;--book:Baskerville,"Iowan Old Style","Times New Roman",serif}
+:root{--paper:#f6f4ed;--ink:#182b22;--wine:#853624;--line:1px solid #1e342c4f;--book:var(--episode-type)}
 .press{display:grid;grid-template-columns:36fr 60fr;align-items:center;column-gap:3.6vw;min-height:calc(100svh - max(2.1vw,20px) - 1.7vw - 45px);padding:1.7vw 0 3.3vw}
 .case-lead{padding:1.4vw 0 4vw}
 .imprint{font-weight:550;display:flex;align-items:center;gap:1em;letter-spacing:-.02em;font-size:clamp(13px,1.11vw,24px)}
@@ -9,7 +9,7 @@ h1 em{display:block;margin-left:.87em;letter-spacing:-.086em;font-size:.99em;lin
 .intro{max-width:20em;font-weight:500;font-size:clamp(16px,1.53vw,38px);line-height:1.5;letter-spacing:-.024em;text-wrap:pretty}
 .intro:lang(zh-CN){line-height:1.72}
 .visit{display:inline-flex;gap:1.2em;min-height:46px;align-items:center;border-bottom:1px solid;margin-top:clamp(20px,3vw,80px);font-weight:570}
-.visit i,.choices+a b{font:normal 1.3em/1 "DM Sans";transition:translate .36s var(--ease)}
+.visit i,.choices+a b{font:normal 1.3em/1 Outfit;transition:translate .36s var(--ease)}
 .visit:hover,.choices+a:hover{text-decoration:none}
 .visit:hover i{translate:3px -3px}
 .choices+a:hover b{translate:0 3px}
@@ -60,7 +60,7 @@ h2{font-size:min(6.35vw,12svh);font-weight:590;line-height:1.09;letter-spacing:-
 .entries p{font-size:clamp(15px,1.29vw,32px);letter-spacing:-.015em;line-height:1.57;text-wrap:pretty;padding:0 .32em 2em 2.6em}
 .entries p:lang(zh-CN){line-height:1.74}
 .arrows{margin-top:2.5vw;display:flex;align-items:center;gap:1em}
-.arrows button{min-width:48px;width:1.74em;aspect-ratio:1;border:1px solid #26382b69;border-radius:50%;font:400 clamp(21px,2vw,36px)/1 "DM Sans";transition:color .35s,background .35s}
+.arrows button{min-width:48px;width:1.74em;aspect-ratio:1;border:1px solid #26382b69;border-radius:50%;font:400 clamp(21px,2vw,36px)/1 Outfit;transition:color .35s,background .35s}
 .arrows button:hover{color:#fffefa;background:var(--ink)}
 .arrows span{font-size:1.1em;font-variant-numeric:tabular-nums;margin-left:auto;letter-spacing:-.03em}
 footer{border-top:var(--line)}

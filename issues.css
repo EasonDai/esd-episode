@@ -35,7 +35,7 @@
 .infinity .play-work img{box-shadow:0 .38em 1.2em #30236429}
 .infinity .spread h2{font-size:min(15.9vw,29svh);top:29%}
 .echo{--ground:#020d18;color:#e5fcff}
-.echo .spread h2{top:25%;left:var(--edge);font:420 min(18.3vw,30svh)/1 "Baskerville","Times New Roman",serif;letter-spacing:-.06em;color:#f1fcff}
+.echo .spread h2{top:25%;left:var(--edge);font:420 min(18.3vw,30svh)/1 var(--episode-type);letter-spacing:-.06em;color:#f1fcff}
 .echo .spread h2:lang(zh-CN){font:520 min(12.85vw,24svh)/1.1 var(--episode-song);letter-spacing:-.055em}
 @media(hover:hover) and (pointer:fine){
  html:not(.paused) .play-work:hover img,html:not(.paused) .play-work:focus-visible img{transform:translateY(-6%) rotate(-6deg) scale(1.09)}

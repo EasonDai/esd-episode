@@ -32,9 +32,16 @@
   const stage=document.body.appendChild(document.createElement('div'));
   stage.className='travel-stage';stage.setAttribute('aria-hidden','true');
   const px=n=>n.toFixed(2)+'px',xy=(x,y)=>px(x)+' '+px(y);
+  const phone=window.EpisodeEntry;
+  // Sticky boxes report a different offsetTop as the page moves. Always
+  // navigate to the measured flow position, including nested math stops.
+  const anchors=new Map();
   function absolute(el){
     let y=0;
-    for(let n=el;n;n=n.offsetParent)y+=n.offsetTop;
+    for(let n=el;n;n=n.offsetParent){
+      if(anchors.has(n))return y+anchors.get(n);
+      y+=n.offsetTop;
+    }
     return y;
   }
   window.episodeOffset=absolute;
@@ -95,9 +102,20 @@
       put(el,'clipPath',q===1?'':'inset(0 -9% '+(100-100*q)+'% -9%)');
     }
   }
+  function pinPage(el,amount,incoming=false){
+    if(!phone){put(el,'translate',xy(0,amount));return}
+    // Let the compositor hold the surface, without chasing the browser's
+    // scroll with a translate on the following animation frame.
+    const layer=el.matches('.math-stage,.flight-view')?el.parentElement:el;
+    if(layer.style.position==='sticky')return;
+    const offset=Math.min(0,h-layer.offsetHeight);
+    put(layer,'position','sticky');
+    put(layer,'top',incoming?'auto':px(offset));
+    put(layer,'bottom',incoming?px(offset):'auto');
+  }
   function pinBoth(r,d){
-    put(r.old,'translate',xy(0,h-d));
-    put(r.page,'translate',xy(0,-d));
+    pinPage(r.old,h-d);
+    pinPage(r.page,-d,true);
   }
   function holdOpening(r,dy){
     const hero=$('.playground'),toy=$('#toys'),print=$('.pass-logo'),pass=$('.pass');
@@ -118,14 +136,14 @@
       const clear=smooth(.565,.795,p),scale=mix(1.13,turn?.012:1,land);
       const ready=toy.classList.contains('ready');
       const surface=ready&&!sticker;
-      put(hero,'translate',xy(0,h-d));
+      if(!phone)put(hero,'translate',xy(0,h-d));
       if(mobile){
         put(controls,'translate',xy(0,-h*.32*smooth(.043,.31,p)));
         put(controls,'clipPath','inset(0 0 '+(100*smooth(.055,.21,p))+'% 0)');
         rows(bio,smooth(.391,.899,p),.58);
       }
       // A lacquered ring is compressed by the shader and arrives as the
-      // printed emblem. The badge and the 25 bodies keep their own state.
+      // printed emblem. The badge and the bodies keep their own state.
       toy.transfer={x:sx/w,y:(sy+top)/height,size:scale*print.offsetHeight/height,angle,p};
       put(print,'visibility',p<.987?'hidden':'');
       if(!surface){
@@ -233,7 +251,7 @@
       put(number,'clipPath','inset(0 0 '+100*(1-step)+'% 0)');
       put(number,'translate',xy(0,13*(1-step)));
       const depth=smooth(0,.967,p);
-      put(r.old,'translate',xy(0,h-d));
+      pinPage(r.old,h-d);
       put(stage3d,'scale',String(1-.112*depth));
       put(story,'translate',xy(-depth*.026*w,-depth*h*.041));
       put(stage3d,'translate',xy(0,-h*depth*.058));
@@ -459,8 +477,8 @@
       const gap=(w*.516+Math.min(w,h)*.222)*(.37*part+.63*travel);
       const l=mix(a.x,w*.5,align),k=mix(a.y,h*.5,align);
       Object.assign(pose,{align,part,travel,gap,cx:l,cy:k,progress});
-      put(r.old,'translate',xy(0,h-d));
-      put(view,'translate',xy(0,-d));
+      pinPage(r.old,h-d);
+      pinPage(view,-d,true);
       const ready=smooth(.67,.972,progress);
       put(maths,'translate',xy(0,h*.13*(1-ready)));
       put(maths,'clipPath',ready===1?'':'inset(0 -8% '+100*(1-ready)+'% -8%)');
@@ -511,7 +529,7 @@
     };
     return(p,d)=>{
       const exit=smooth(0,.358,p);
-      put(stage,'translate',xy(0,h-d));put(view,'translate',xy(0,-d));
+      pinPage(stage,h-d);pinPage(view,-d,true);
       put(last,'translate',xy(-w*.18*exit,0));
       put(legend,'translate',xy(0,h*.18*exit));
       for(const [i,line] of list.entries()){
@@ -582,8 +600,12 @@
   }
   function measure(){
     if(!enabled)return;
-    reading=true;rest();w=document.documentElement.clientWidth;h=innerHeight;
-    for(const r of folds){r.top=absolute(r.base);r.height=r.page.offsetHeight}
+    reading=true;rest();anchors.clear();
+    w=document.documentElement.clientWidth;h=phone?.height||innerHeight;
+    for(const r of folds){
+      r.top=absolute(r.base);r.height=r.page.offsetHeight;
+      if(phone)anchors.set(r.base,r.top);
+    }
     reading=false;paint();
   }
   function schedule(){
@@ -594,7 +616,7 @@
     if(next===enabled)return;
     enabled=next;html.classList.toggle('bound',next);
     scroll?.kill();rest();
-    if(!next)return;
+    if(!next){anchors.clear();return}
     measure();
     scroll=ST.create({trigger:$('main'),start:0,end:'max',onUpdate:paint,onRefresh:measure,invalidateOnRefresh:true});
   }
@@ -607,7 +629,14 @@
   });
   changes.observe(html,{attributeFilter:['lang','class'],attributeOldValue:true});
   changes.observe($('#inspection'),{attributeFilter:['open']});
-  addEventListener('resize',schedule,{passive:true});
+  if(phone){
+    html.addEventListener('episode:beforefit',()=>{
+      if(!enabled)return;
+      reading=true;rest();anchors.clear();
+    });
+    html.addEventListener('episode:fit',measure);
+  }
+  else addEventListener('resize',schedule,{passive:true});
   addEventListener('pageshow',schedule);
   document.fonts.ready.then(schedule);
   addEventListener('pagehide',e=>{
