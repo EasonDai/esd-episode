@@ -114,11 +114,6 @@ html.handset[data-stops]:not(.paused):not([data-riding]){scroll-snap-type:y mand
 .handset .pass-a{transform:translateZ(.5px)}
 .handset .pass-b{transform:rotateY(180deg) translateZ(.5px)}
 .handset .pass[data-side=front] .pass-b,.handset .pass[data-side=back] .pass-a{visibility:hidden}
-@media(max-width:365px) and (orientation:portrait){
-  .handset #vex .rubric{flex-wrap:nowrap;white-space:nowrap;font-size:10px;gap:3px}
-  .handset #vex .rubric i{width:12px}
-  .handset #vex #show-run{font-size:12px;margin-right:45px;gap:4px}
-}
 .handset.scrolled .menu-button{width:44px;height:44px;padding:0;justify-content:center;gap:0}
 .handset.scrolled .menu-button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 @media(orientation:portrait){
@@ -126,6 +121,11 @@ html.handset[data-stops]:not(.paused):not([data-riding]){scroll-snap-type:y mand
   .handset #vex .rubric i{width:5vw}
   .handset #vex #show-run{margin-right:55px}
   .handset #vex #show-run .arrow{rotate:-45deg}
+}
+@media(max-width:365px) and (orientation:portrait){
+  .handset #vex .rubric{white-space:nowrap;font-size:11px;gap:4px}
+  .handset #vex .rubric i{height:1em;width:1px;opacity:.65}
+  .handset #vex #show-run{font-size:12px;margin-right:52px;gap:4px}
 }
 @media(orientation:landscape) and (max-height:540px){
   .handset #vex>.replay .views{padding-right:59px}
