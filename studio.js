@@ -174,7 +174,6 @@
       const duration=ride ? 6650 : turnTime[target.id]
         ? turnTime[target.id]*(.4+.6*Math.min(1,length))
         : clamp(310+length*100,340,485);
-      window.EpisodeEntry?.ride?.(true);
       navigation={from:scrollY,delta,duration,start:performance.now(),ride};
     }
     wake();
@@ -193,7 +192,7 @@
   }
   addEventListener('popstate',()=>{navigation=null;previous=0;wake()});
   function interrupt(event) {
-    if(!event.defaultPrevented&&navigation){navigation=null;window.EpisodeEntry?.ride?.(false)}
+    if(!event.defaultPrevented)navigation=null;
   }
   for (const evt of ['wheel','pointerdown','touchstart','keydown']) window.addEventListener(evt,interrupt,{passive:true});
 
@@ -594,7 +593,7 @@
       const {from,delta,duration,start,ride}=navigation;
       const t=range(0,duration,now-start);
       scrollTo(0,from+delta*(ride?mix(ease(t),t,.46):ease(t)));
-      if (t>=1) {navigation=null;window.EpisodeEntry?.ride?.(false)}
+      if (t>=1) navigation=null;
     }
     const height=window.EpisodeEntry?.height||innerHeight;
     const velocity=tracker.sample(scrollY,elapsed,height,paused);
@@ -641,6 +640,7 @@
 
   window.addEventListener('scroll',wake,{passive:true});
   if(window.EpisodeEntry){
+    root.addEventListener('episode:beforefit',()=>{navigation=null});
     root.addEventListener('episode:fit',()=>{measure();choreography?.refresh()});
   }else window.addEventListener('resize',measure,{passive:true});
   window.addEventListener('pageshow',measure);

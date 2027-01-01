@@ -105,9 +105,6 @@
   .handset #end{padding-block:6svh}
   .handset .contact-line{margin-block:5svh}
 }
-.reading-rail{position:absolute;top:0;left:0;width:1px;height:0;pointer-events:none;visibility:visible}
-.reading-rail i{display:block;position:absolute;inset-inline-start:0;width:1px;scroll-snap-align:start;scroll-snap-stop:always}
-html.handset[data-stops]:not(.paused):not([data-riding]){scroll-snap-type:y mandatory}
 .handset .pass{touch-action:pan-y pinch-zoom!important}
 .handset .pass *{touch-action:pan-y pinch-zoom!important}
 .handset .pass-a,.handset .pass-b{-webkit-backface-visibility:hidden;backface-visibility:hidden}
