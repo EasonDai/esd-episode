@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2ee">
+  <meta name="description" content="EasonDai 的四款网页游戏。山脊速降、裂谷行动、无穷之境、最后一束光。">
+  <title>我做的游戏 — ESD_Episode</title>
+  <link rel="icon" href="art/episode.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/instrument-sans.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="works.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/Flip.min.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="wake.js"></script>
+  <script defer src="surfaces.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="works.js"></script>
+</head>
+<body data-title-cn="我做的游戏" data-title-en="Games I made">
+  <header>
+    <a data-local class="identity" href="index.html#top"><img src="art/episode.svg" alt="" width="44" height="39"> ESD_Episode</a>
+    <nav>
+      <button id="language" aria-label="Switch to English">EN</button>
+      <a data-local class="return" href="index.html#top"><i aria-hidden="true">←</i><span data-cn="个人主页">Home</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="nameplate">
+      <h1 class="ts-title"><span data-cn="我做的游戏">Games I made</span><sup>4</sup></h1>
+      <p data-cn="EasonDai 制作">By EasonDai</p>
+    </div>
+    <div class="records" role="group" aria-label="Select a project to preview" data-label="按名字选择作品预览">
+    <!-- titles -->
+        <button id="pick-loam" data-key="loam" type="button" aria-pressed="true" aria-controls="plate-0">
+          <span>LOAM</span><span data-cn="山脊速降">Downhill racing</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10H18M10 2L18 10L10 18"/></svg>
+        </button>
+        <button id="pick-riftline" data-key="riftline" type="button" aria-pressed="false" aria-controls="plate-1">
+          <span>RIFTLINE</span><span data-cn="裂谷行动">Tactical FPS</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10H18M10 2L18 10L10 18"/></svg>
+        </button>
+        <button id="pick-infinity" data-key="infinity" type="button" aria-pressed="false" aria-controls="plate-2">
+          <span>INFINITY</span><span data-cn="无穷之境">Interactive journey</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10H18M10 2L18 10L10 18"/></svg>
+        </button>
+        <button id="pick-echo" data-key="echo" type="button" aria-pressed="false" aria-controls="plate-3">
+          <span>ECHO</span><span data-cn="最后一束光">Echo exploration</span>
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 10H18M10 2L18 10L10 18"/></svg>
+        </button>
+    <!-- /titles -->
+    </div>
+    <section class="project" aria-label="Preview and launch" data-label="预览和试玩">
+    <!-- panels -->
+        <article id="plate-0" class="panel" aria-labelledby="pick-loam">
+          <a href="https://easondai.github.io/loam-downhill/" target="_blank" rel="noopener noreferrer" class="capture" aria-label="Open LOAM" data-label="打开《山脊速降》">
+            <img src="art/games/0.jpg" width="1440" height="900" alt="LOAM" draggable="false">
+          </a>
+          <div class="caption">
+            <p data-cn="在雪松林里借前车的尾流，抢在下一个弯道前超车。再来一局，山路就变了。">Slipstream another rider through the cedars and overtake before the next bend. Each new run builds a different trail.</p>
+            <a class="go" href="https://easondai.github.io/loam-downhill/" target="_blank" rel="noopener noreferrer"><span data-cn="开始骑行">Ride now</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <a href="index.html#downhill" data-local class="edition"><span data-cn="回到互动封面">Interactive cover</span> <span> · Episode 01</span></a>
+        </article>
+        <article id="plate-1" class="panel" aria-labelledby="pick-riftline" hidden>
+          <a href="https://easondai.github.io/riftline-fps/" target="_blank" rel="noopener noreferrer" class="capture" aria-label="Open RIFTLINE" data-label="打开《裂谷行动》">
+            <img src="art/games/1.jpg" width="1440" height="900" alt="RIFTLINE" draggable="false">
+          </a>
+          <div class="caption">
+            <p data-cn="从水电站出发，穿过峡谷工业区。可以先和电脑打一局，也可以开个房间，叫上朋友一起玩。">Navigate the dam and the industrial canyon. Play against bots or create a room and invite a friend.</p>
+            <a class="go" href="https://easondai.github.io/riftline-fps/" target="_blank" rel="noopener noreferrer"><span data-cn="进入游戏">Play now</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <a href="index.html#shooting" data-local class="edition"><span data-cn="回到互动封面">Interactive cover</span> <span> · Episode 02</span></a>
+        </article>
+        <article id="plate-2" class="panel" aria-labelledby="pick-infinity" hidden>
+          <a href="https://easondai.github.io/infinity-zoom/" target="_blank" rel="noopener noreferrer" class="capture" aria-label="Open INFINITY" data-label="打开《无穷之境》">
+            <img src="art/games/2.jpg" width="1440" height="900" alt="INFINITY" draggable="false">
+          </a>
+          <div class="caption">
+            <p data-cn="从一只 6 毫米长的蚂蚁开始。沿着草叶往外看，越过城市、地球和银河系，一直看到宇宙。">Start with a six-millimetre ant on a blade of grass. Scroll past a city, Earth and the Milky Way to the observable universe.</p>
+            <a class="go" href="https://easondai.github.io/infinity-zoom/" target="_blank" rel="noopener noreferrer"><span data-cn="滚动探索">Explore</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <a href="index.html#infinity" data-local class="edition"><span data-cn="回到互动封面">Interactive cover</span> <span> · Episode 03</span></a>
+        </article>
+        <article id="plate-3" class="panel" aria-labelledby="pick-echo" hidden>
+          <a href="https://easondai.github.io/echo-cathedral/" target="_blank" rel="noopener noreferrer" class="capture" aria-label="Open ECHO" data-label="打开《最后一束光》">
+            <img src="art/games/3.jpg" width="1440" height="900" alt="ECHO" draggable="false">
+          </a>
+          <div class="caption">
+            <p data-cn="在黑暗的教堂里，每发出一次回声，就能看清一小段路。要敲响三口钟，还得留心谁在听。">Each echo lights up a little more of the cathedral. Wake all three bells and listen for what’s following you.</p>
+            <a class="go" href="https://easondai.github.io/echo-cathedral/" target="_blank" rel="noopener noreferrer"><span data-cn="进入教堂">Enter</span><i aria-hidden="true">↗</i></a>
+          </div>
+          <a href="index.html#echo" data-local class="edition"><span data-cn="回到互动封面">Interactive cover</span> <span> · Episode 04</span></a>
+        </article>
+    <!-- /panels -->
+    </section>
+    <p class="keys"><kbd>↑</kbd> <kbd>↓</kbd> <span data-cn="切换作品">Browse</span></p>
+  </main>
+  <footer>
+    <a href="making.html" data-local><span data-cn="网站设计">Web design</span> ↗</a>
+    <a href="profile.html" data-local><span data-cn="一页认识我">One-page profile</span> ↗</a>
+    <a href="mailto:daiyicheng153@icloud.com">daiyicheng153@icloud.com</a>
+  </footer>
+</body>
+</html>

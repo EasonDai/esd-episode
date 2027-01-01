@@ -1,0 +1,324 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url(vendor/dm-sans.woff2) format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+:root {
+  --paper: #f2f2ee;
+  --ink: #121315;
+  --orange: #ff521c;
+  --color: var(--orange);
+  --gap: clamp(20px, 3.9vw, 104px);
+  --radius: clamp(14px, 1.65vw, 32px);
+  --tap: clamp(45px, 3.5vw, 64px);
+  --ease: cubic-bezier(.2,.8,.17,1);
+  font: 480 clamp(14px,1.07vw,20px)/1.25 "DM Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  font-optical-sizing: auto;
+}
+* { box-sizing: border-box }
+#wake { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; visibility: hidden }
+#wake.lit { visibility: visible }
+html.scrolled #wake { z-index: 3 }
+html.paused #wake { visibility: hidden }
+main:focus, main > section:focus, #end:focus { outline: none }
+body, h1, h2, p { margin: 0 }
+::selection { background: var(--color); color: var(--ink) }
+button, a {
+  -webkit-tap-highlight-color: transparent;
+  color: inherit;
+  text-decoration: none;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+button { border: 0; padding: 0; background: none }
+button, a, dialog { -webkit-user-select: none; user-select: none }
+[hidden] { display: none !important }
+:focus-visible { outline: 3px solid #245cfc; outline-offset: 4px }
+.skip { position: fixed; top: -6em; left: var(--gap); background: white; color: #111; z-index: 99; padding: 13px }
+.skip:focus { top: 12px }
+.opening {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto minmax(0,1fr) auto;
+  padding-inline: var(--gap);
+  height: 100vh;
+  height: 100svh;
+  min-height: 530px;
+}
+header, .controls, footer, .menu-top, .menu-actions, #menu a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+header {
+  display:grid;
+  grid-template-columns: auto 1fr auto;
+  gap: min(5vw,80px);
+  padding-block: max(22px,3.7svh);
+}
+.direct { display:flex; gap:clamp(22px,2.6vw,50px); font-size:1.08rem; letter-spacing:-.016em; font-weight:525 }
+.direct a { position:relative; display:grid; align-items:center; min-height:44px }
+.direct a::after {
+  content:""; position:absolute; bottom:15%; left:0; width:100%; height:1px; background:currentColor;
+  transform:scaleX(0); transform-origin:right; transition: transform .44s var(--ease);
+}
+:is(.direct a):hover::after { transform:scaleX(1); transform-origin:left }
+.lockup { position: relative; z-index:2; align-self:center; justify-self:start; margin-top:-4svh; pointer-events:none }
+.lockup h1 {
+  font-size:min(15.83vw,28svh); font-weight:645; line-height:1.03;
+  letter-spacing:-.063em; margin:0 0 3svh -.054em;
+}
+.lockup h1 span { display:block; transform-origin: 0 100% }
+.lockup p {
+  font-size:clamp(21px,min(2.24vw,3.7svh),50px); line-height:1.105; letter-spacing:-.033em;
+  max-width:15.1em; font-weight:475; text-wrap:balance; pointer-events:auto;
+}
+:lang(zh-CN) .lockup p { max-width:14.3em; line-height:1.37; letter-spacing:-.02em; text-wrap:pretty }
+.wordmark, .tools, .pill, .explore, .colors, #motion, .footer-links, .back, .dive, .again {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.wordmark {
+  gap: .19em;
+  width: max-content;
+  font-size: clamp(36px, 3.55vw, 82px);
+  line-height: .95;
+  letter-spacing: -.056em;
+  font-weight: 730;
+}
+.tools { gap: 9px; font-size: .94rem; font-weight: 560 }
+#language { margin-right: 1vw; min-width: 44px; min-height: 44px }
+.pill {
+  border-radius: 99px;
+  height: var(--tap);
+  background: #e3e3df;
+  color: var(--ink);
+  padding-inline: 1.45em;
+  gap: .76em;
+  font-weight: 560;
+  letter-spacing: -.025em;
+  transition: background .35s, color .35s, transform .35s;
+}
+.pill.dark { background: var(--ink); color: white }
+.play { display: inline-block; width: 0; height: 0; border: .42em solid transparent; border-left: .7em solid currentColor; border-right: none }
+.hamburger, .hamburger::after { display: block; width: 1.13em; height: 2px; background: currentColor }
+.hamburger { transform: translateY(-.19em) }
+.hamburger::after { content: ""; transform: translateY(.38em); transition: width .35s ease }
+.menu-button { z-index: 5 }
+.scrolled .menu-button {
+  position: fixed;
+  top: max(22px, env(safe-area-inset-top));
+  right: var(--gap);
+  background: var(--ink);
+  color: white;
+  box-shadow: 0 0 0 1px #ffffff40;
+  animation: dock .44s var(--ease);
+}
+.scrolled .tools::after { content: ""; width: var(--menu-width) }
+@keyframes dock { from { transform: translateY(-160%) } }
+
+.playground { position: absolute; inset:0; overflow: hidden; pointer-events:auto }
+.cover, #toys, #rings {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
+}
+.playground .cover { object-position: center; transition:filter .5s var(--ease) }
+#toys { touch-action: pan-y pinch-zoom; cursor: pointer; opacity: 0; transition: opacity .28s }
+#toys.ready, #rings.ready { opacity: 1 }
+#toys:focus-visible { outline-offset: -5px }
+.controls {
+  position: relative;
+  font-size: .96rem;
+  font-weight: 550;
+  letter-spacing: -.02em;
+  min-height: clamp(74px, 10.5svh, 132px);
+}
+.explore, #motion, .colors, .back, .footer-links > * { gap: .8em; min-height: 44px }
+.colors { position: absolute; left: 50%; transform: translateX(-50%); gap: 0 }
+.colors button { display:grid; place-items:center; width: 28px; height: 44px }
+.colors i {
+  width: 13px; height: 13px;
+  border-radius: 50%;
+  transform: scale(.86);
+  background: var(--swatch);
+  transition: transform .42s var(--ease), box-shadow .32s;
+}
+.colors button:nth-child(1) { --swatch: #ff521c }
+.colors button:nth-child(2) { --swatch: #2444ff }
+.colors button:nth-child(3) { --swatch: #b9ef3a }
+.colors button:nth-child(4) { --swatch: #ff4898 }
+.colors [aria-pressed=true] i { transform: scale(1); box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink) }
+.pause { width: .75em; height: .88em; border-inline: .21em solid currentColor }
+.paused .pause { width: 0; height: 0; border: .43em solid transparent; border-right: none; border-left: .73em solid currentColor }
+.arrow { display: inline-block; width: 1.22em; height: 1.22em; position: relative; flex-shrink: 0; transition: translate .3s var(--ease) }
+.arrow::before, .arrow::after { content: ""; display: block; position: absolute }
+.arrow::before { width: 93%; height: .102em; background: currentColor; top: calc(50% - .051em); left: 0 }
+.arrow::after { width: 48%; height: 48%; top: 50%; right: 8%; border-top: .102em solid; border-right: .102em solid; transform: translateY(-50%) rotate(45deg) }
+.down { transform: rotate(90deg) }
+.up { transform: rotate(-90deg) }
+.diagonal { transform: rotate(-45deg) }
+
+.manifesto { position: relative; padding: clamp(100px,14vw,300px) var(--gap) 6vw; overflow: clip }
+.display { line-height: .955; font-weight: 450; letter-spacing: -.046em; word-spacing: .022em; font-size: min(11.9vw,320px) }
+.display span { display: block; overflow: clip; padding: .08em .09em .15em 0; margin: -.08em 0 -.15em -.055em }
+.display b { display: block; font-weight: inherit }
+header, .controls, .manifesto h2, footer { position: relative; z-index: 2 }
+header { z-index: 4; pointer-events:none }
+header a,header button {pointer-events:auto}
+.description {
+  font-size: clamp(25px, 2.45vw, 56px);
+  font-weight: 450;
+  line-height: 1.14;
+  letter-spacing: -.022em;
+  max-width: 23em;
+}
+:lang(zh-CN) .description { line-height: 1.48; letter-spacing: -.018em; font-size: clamp(22px,2.12vw,50px) }
+:lang(zh-CN) .display { line-height: 1.15; font-weight: 500; letter-spacing: -.07em }
+#thread { pointer-events: none; position: absolute; inset: 0; width: 100%; height: 100% }
+#flight { height: 490svh; position: relative; isolation: isolate }
+.flight-view {
+  height: 100vh; height: 100dvh;
+  position: sticky; top: 0; overflow: clip;
+  display: grid; place-items: center;
+}
+.flight-view h2 { position: relative; font-weight: 430; font-size: min(11.2vw,17.2svh); line-height: 1; letter-spacing: -.051em; pointer-events: none; text-align: center }
+.flight-view h2 span { display: block; white-space: nowrap }
+.portal { position: absolute; inset: 0; background: #080912; clip-path: inset(25% 32% round var(--radius)) }
+#rings { opacity: 0 }
+.dive { position: absolute; bottom: 4.7%; gap: 1em; min-height: 44px }
+.again { position: absolute; color: white; font-size: 10.5vw; font-weight: 460; letter-spacing: -.047em; gap: .36em; opacity: 0; text-shadow: 0 2px 40px #0102048a }
+.again .arrow { font-size: .72em; transform: rotate(-45deg) }
+footer { padding: 5.6vw var(--gap); background: var(--ink); color: var(--paper); gap: 2em }
+
+html:has(dialog[open]) { overflow: hidden }
+dialog {
+  border: none;
+  background: var(--paper);
+  color: var(--ink);
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  overscroll-behavior: contain;
+}
+dialog::backdrop { background: #0a0b1066; backdrop-filter: blur(8px) }
+.close {
+  width: var(--tap); height: var(--tap);
+  display: grid; place-items: center;
+  background: var(--ink); color: white;
+  border-radius: 50%;
+  transition: transform .48s var(--ease);
+}
+.close i, .close i::after { display: block; width: 1.33em; height: 2px; transform: rotate(45deg); background: currentColor }
+.close i::after { content: ""; transform: rotate(90deg) }
+#menu {
+  position: fixed;
+  inset: max(22px,env(safe-area-inset-top)) var(--gap) auto auto;
+  margin: 0;
+  width: min(510px, calc(100% - var(--gap) * 2));
+  max-height: calc(100dvh - 48px);
+  padding: clamp(20px,2.2vw,40px);
+  border-radius: var(--radius);
+}
+html:not(.choreographed) #menu[open] { animation: unfold .48s var(--ease) both }
+@keyframes unfold { from { clip-path: inset(0 0 90% 75% round 48px); transform: translateY(-12px) } to { clip-path: inset(0 round var(--radius)) } }
+#menu nav { padding: 2.6em 0 3em }
+#menu a { overflow:clip; padding-block: .13em; font-size: clamp(40px,5vw,68px); line-height: 1.03; letter-spacing: -.043em }
+#menu a .arrow { font-size: .54em; opacity: .22; transition: opacity .32s, transform .32s }
+.menu-actions { padding-top: .65em; border-top: 1px solid #0002 }
+#menu-motion { min-height: 44px }
+@media (hover: hover) and (pointer: fine) {
+  .pill:hover, .scrolled .menu-button:hover { background: var(--color); color: var(--ink); transform: translateY(-2px) }
+  .menu-button:hover .hamburger::after { width: .66em }
+  .explore:hover .arrow, .dive:hover .arrow { translate: 0 4px }
+  .back:hover .arrow { translate: 0 -4px }
+  .colors button:hover i { transform: scale(1.16) translateY(-3px) }
+  .close:hover { transform: rotate(90deg) }
+  #menu a:hover .arrow { opacity: 1; transform: rotate(0) }
+  .again:hover .arrow { translate: .09em -.09em }
+}
+@media (max-width: 960px) {
+  header { column-gap: 5vw }
+}
+@media (max-width: 670px) {
+  :root { --gap: 5.4vw; --tap: 43px; --radius: 16px }
+  .opening { min-height: 625px }
+  header { grid-template-columns:1fr auto; padding-block:max(20px,env(safe-area-inset-top)); column-gap:0 }
+  .wordmark { font-size: clamp(29px,8.9vw,38px) }
+  .tools { gap: 4px }
+  .pill { padding-inline: 1.2em }
+  .controls { font-size: 12px; min-height: 76px; padding-bottom: env(safe-area-inset-bottom) }
+  .colors button { width: 24px }
+  .colors i { width: 10px; height: 10px }
+  .manifesto { padding: 26vw var(--gap) 14vw }
+  .scrolled .menu-button { width: var(--tap); padding: 0 }
+  .scrolled .menu-button span { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+  .display { font-size: 14vw; letter-spacing: -.042em }
+  .description { font-size: clamp(21px,5.9vw,30px); line-height: 1.16 }
+  :lang(zh-CN) .description { font-size: clamp(19px,5.25vw,26px) }
+  .flight-view h2 { font-size: min(16vw, 15svh) }
+  .dive { bottom: 14% }
+  .again { font-size: 14vw }
+  footer { flex-wrap: nowrap; padding-block: 12vw calc(8vw + env(safe-area-inset-bottom)); gap: 18px }
+}
+@media (max-width: 368px) {
+  .colors { left: 51% }
+  .colors button { width: 21px }
+  .colors i { width: 8px; height: 8px }
+  .controls { font-size: 11px }
+}
+@media (max-height: 540px) and (orientation: landscape) {
+  :root { --tap: 40px }
+  .opening { min-height: 344px }
+  header { display: flex; padding-block: 14px; gap: 12px }
+  header .wordmark { font-size: 30px }
+  .controls { min-height: 55px }
+  .dive { bottom: .8%; font-size: 12px }
+  .flight-view h2 { font-size: 13svh }
+  #menu nav { padding-block: 16px }
+  #menu a { font-size: 30px }
+}
+html.paused *, html.paused *::before, html.paused *::after { animation: none !important; transition: none !important }
+html.paused #flight { height: 100svh }
+html.paused .flight-view { height: 100svh }
+html.paused .dive { color: white }
+html.paused .flight-view h2 { color: white; text-shadow: 0 0 45px black }
+/* The canvas and type share their surface. The mobile camera moves below
+   the heading, leaving the name as a single uninterrupted line. */
+@media (max-aspect-ratio: 11/10) and (orientation: portrait) {
+  .lockup { align-self:start; margin-top:min(5vw,4.3svh); width:100% }
+  .lockup h1 { font-size:min(25vw,14.4svh); line-height:1; margin-bottom:2.1svh }
+  .lockup p {font-size:clamp(20px,min(3.5vw,3svh),32px)}
+}
+@media (max-width:670px) {
+  .direct { display:none }
+}
+@media (max-width:670px) and (orientation:portrait) {
+  .lockup {margin-top:1.35svh}
+  .lockup h1 {font-size:26.6vw; margin-bottom:1.8svh}
+  .lockup p {font-size:clamp(18px,5vw,25px); max-width:16.6em}
+  :lang(zh-CN) .lockup p {max-width:15em}
+}
+@media (orientation:landscape) and (max-height:540px) {
+  header {display:grid; grid-template-columns:1fr auto}
+  .direct {display:none}
+  .lockup h1 { font-size:min(15vw,26svh); margin-bottom:2svh }
+  .lockup p {font-size:clamp(15px,2.25vw,21px)}
+}
+/* Preserve a full pointer target even where a translated label runs long. */
+@media(max-width:375px){
+  .controls .colors {left:50%}
+  .controls .colors button {width:clamp(33px,10vw,37px)}
+  .controls .colors i {width:10px;height:10px}
+  .controls :is(.explore,#motion){min-width:44px;justify-content:center;font-size:16px}
+  .controls :is(.explore,#motion) span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .controls .explore {margin-left:-11px}
+  #motion {margin-right:-11px}
+}
+html.paused .dive{background:#121315b0;border:1px solid #fffeee70;border-radius:999px;padding:.62em 1.35em}
+html.paused .flight-view h2{filter:drop-shadow(0 1px 9px #0008)}

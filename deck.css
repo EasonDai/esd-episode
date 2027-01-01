@@ -1,0 +1,106 @@
+/* Card stock and an optical rather than an emoji suit. */
+.face-ink{display:block;width:100%;height:auto;overflow:visible;font-family:"DM Sans",sans-serif;font-weight:660;letter-spacing:0}
+.face-ink .mini-face{display:none}
+.playing-card{color:#142136;transition:transform .36s var(--ease),box-shadow .42s var(--ease)}
+.playing-card.warm{color:#c72e27}
+.sleight{position:absolute;inset:0;pointer-events:none;z-index:6;perspective:min(1000px,175cqw);isolation:isolate}
+.flight-card,.turning,.face-side,.reverse-side{display:block;position:absolute;inset:0;transform-style:preserve-3d}
+.flight-card{right:auto;bottom:auto}
+.face-side,.reverse-side{backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:7.8% / 5.56%}
+.reverse-side{transform:rotateY(180deg) translateZ(.45px);background:#fff5de url("art/card-back.svg") center/100% 100%;box-shadow:0 .3cqw .03cqw #b6b1a4,0 1cqw 1.8cqw -.44cqw #0617137d}
+.face-side{transform:translateZ(.45px)}
+.turning .playing-card{height:100%;transition:none}
+.trading .hands,.trading .prediction{opacity:0}
+.trading .hands .range{transition:none;translate:none}
+#found{rotate:-7deg}
+#found .playing-card{transition:transform .58s var(--ease)}
+#found:hover .playing-card{transform:perspective(870px) rotateY(-11deg) rotateX(12deg) rotate(6deg) translateY(-2%)}
+#magic-title:lang(zh-CN){font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;font-weight:680;letter-spacing:-.078em}
+#magic{background:#003f36}
+#magic:before{background:radial-gradient(ellipse at 68% 44%,#186753,transparent 61%),linear-gradient(12deg,#001713a1,transparent 82%)}
+.card-ranks{display:flex;align-items:center;gap:.93em;font:550 clamp(15px,1.54vw,32px)/1.32 var(--reading);letter-spacing:-.015em;color:#fff9e9}
+.pocket{display:block;position:relative;flex:0 0 2.6em;height:1.96em;perspective:12em}
+.pocket i{position:absolute;top:0;left:.62em;width:1.36em;height:1.9em;border-radius:.13em;transform-origin:50% 92%;background:#fff6e7 url(art/card-back.svg) center/100% 100%;box-shadow:0 .04em .09em #001b17b0,0 .16em .28em #00161245;transform:rotate(var(--fan,0deg));transition:transform .5s var(--ease)}
+.pocket i:first-child{--fan:-29deg}
+.pocket i:last-child{--fan:29deg;transform-style:preserve-3d}
+.pocket i:last-child:after{content:"";position:absolute;inset:0;border-radius:inherit;background:#fffbef url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 56'%3E%3Cpath fill='%23b92019' d='M20 39C16 33 9 30 9 24a5.9 5.9 0 0 1 11-3 5.9 5.9 0 0 1 11 3C31 30 24 33 20 39ZM4 4h4v4H4zm28 44h4v4h-4z'/%3E%3C/svg%3E") center/100% auto no-repeat;backface-visibility:hidden;transform:translateZ(.03em)}
+#magic:has(.hands[aria-busy=true]) .pocket i{transform:translateY(.09em) rotate(-5deg)}
+@media(max-width:420px),(max-height:500px){.card-ranks{font-size:14px;gap:.76em}}
+@media(prefers-reduced-motion:reduce){.pocket i{transition:none}}
+.paused .pocket i,#magic[data-dealing] .pocket i{transition:none}
+.row-label{text-align:center;border:1px solid #fbfae581;border-radius:50%;height:4.5cqw;width:4.5cqw;font-size:2.3cqw;display:grid;place-items:center;transition:background .32s,color .32s}
+@container (max-width:57px){
+ .face-ink .mini-face{display:block}
+ .face-ink .full-face{display:none}
+}
+@media(max-width:600px){.row-label{height:5.25cqw;width:5.25cqw;font-size:3.22cqw}}
+.paused #found:hover .playing-card{transform:none}
+html:lang(zh-CN) #learning-title span:has([data-cn=""]){display:none}
+/* Keep fingers and the pointer away from individual cards. The same
+   three non-spatial answers can be spoken, tapped, or typed (1, 2, 3). */
+.hands{pointer-events:none;user-select:none;-webkit-user-select:none;cursor:default}
+.hand:before{inset:-.5cqw -.65cqw}
+.hand.indicated:before{opacity:.1}
+.hand.indicated .row-label{background:var(--ivory);color:#063e34}
+.row-answers{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(6px,.7vw,16px);grid-area:answer}
+.row-answers button{display:flex;align-items:center;justify-content:center;gap:.5em;border-radius:999px;border:1px solid #f5f4da96;height:clamp(48px,4.15vw,85px);font:530 clamp(14px,1.18vw,28px)/1 var(--reading);color:var(--ivory);white-space:nowrap;transition:color .25s,background .25s,border-color .25s,scale .35s var(--ease);touch-action:manipulation}
+.row-answers i{--hot:currentColor;--cold:color-mix(in srgb,currentColor 30%,transparent);display:block;width:.96em;height:.13em;border-radius:1px;background:var(--cold);box-shadow:0 -.29em var(--hot),0 .29em var(--cold)}
+.row-answers button:nth-child(2) i{background:var(--hot);box-shadow:0 -.29em var(--cold),0 .29em var(--cold)}
+.row-answers button:nth-child(3) i{box-shadow:0 -.29em var(--cold),0 .29em var(--hot)}
+.row-answers button[aria-disabled=true]{cursor:wait;opacity:.6}
+@media(hover:hover){
+ .row-answers button[aria-disabled=false]:hover{color:#05302b;background:#fcf8ea;border-color:#fcf8ea}
+}
+.row-answers button:focus-visible{color:#05302b;background:#fcf8ea}
+.row-answers button:active{scale:.955}
+.trick-copy{grid-area:question}
+.felt{grid-area:cards}
+#magic{grid-template-areas:"question cards" "answer cards";grid-template-rows:auto auto;row-gap:1.35vw}
+.trick-copy{align-self:end}
+.row-answers{align-self:start}
+#magic:has(.row-answers[hidden]){grid-template-areas:"question cards";grid-template-rows:auto}
+#magic:has(.row-answers[hidden]) .trick-copy{align-self:center}
+.game-actions{margin-top:2.4vw;gap:2.5em}
+#magic-title{font-size:5.15vw}
+#magic-title:lang(zh-CN){font-size:5.4vw}
+@media(orientation:portrait),(max-width:710px){
+ #magic{grid-template-areas:"question" "cards" "answer";grid-template-rows:auto auto auto;row-gap:clamp(17px,3.45svh,48px);padding-block:max(6svh,40px)}
+ #magic:has(.row-answers[hidden]){grid-template-areas:"question" "cards";grid-template-rows:auto auto}
+ #magic-title,#magic-title:lang(zh-CN){font-size:min(12.1vw,10svh)}
+ .row-answers button{font-size:clamp(14px,4vw,24px);height:clamp(48px,12.4vw,74px)}
+ .game-actions{margin-top:1.3vw}
+}
+@media(orientation:landscape) and (min-width:711px) and (max-width:885px){
+ .row-answers button{gap:.35em;font-size:13px}
+ .row-answers i{display:none}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #magic{padding-block:6svh;row-gap:1svh}
+ .game-actions{margin-top:1svh}
+ .row-answers button{height:44px}
+ #clue,#clue:lang(zh-CN){font-size:15px}
+}
+@media(max-width:350px){.row-answers button{font-size:13px}.row-answers i{font-size:.84em}}
+.paused .row-answers button,.paused .hand:before,.paused .row-label{transition:none}
+/* Reserve the reading area while changing between a deal, result and proof.
+   Don't let the browser pick a newly hidden face as its scroll anchor. */
+#magic{overflow-anchor:none}
+@media (min-width:600px) and (orientation:portrait){
+  #magic,#magic:has(.proof:not([hidden])){
+    padding-block:max(54px,5.3svh) 4.2svh;
+    row-gap:clamp(15px,2svh,32px);
+  }
+  #magic-title,#magic-title:lang(zh-CN){
+    font-size:min(10.8vw,7.4svh);
+    margin-block:.23em .16em;
+  }
+  #magic #clue,#magic #clue:lang(zh-CN){
+    max-width:29em;
+    font-size:clamp(17px,min(3.35vw,2.16svh),30px);
+  }
+  #magic .game-actions{margin-top:.36em}
+  #magic .felt{width:min(100%,67svh);justify-self:center}
+  .row-answers button{height:clamp(48px,5.8svh,72px)}
+  .prediction .trick-links,.proof .trick-links{gap:3.4vw}
+  .trick-links button,.proof-head{font-size:clamp(16px,2.5vw,24px)}
+}

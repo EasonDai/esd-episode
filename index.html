@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2ee">
+  <meta name="description" content="EasonDai 的个人杂志。回放 VEX V5 满分路线，玩我做的四款游戏，再试试只用行号猜牌的数学魔术。">
+  <title>ESD_Episode — EasonDai 的个人杂志</title>
+  <link rel="icon" href="art/episode.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/instrument-sans.css">
+  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="lab.css">
+  <link rel="stylesheet" href="art/covers.css">
+  <link rel="stylesheet" href="episode.css">
+  <link rel="stylesheet" href="features.css">
+  <link rel="stylesheet" href="deck.css">
+  <link rel="stylesheet" href="viewer.css">
+  <link rel="stylesheet" href="issues.css">
+  <link rel="stylesheet" href="imprint.css">
+  <link rel="stylesheet" href="binding.css">
+  <link rel="stylesheet" href="math.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="vendor/Flip.min.js"></script>
+  <script defer src="vendor/Draggable.min.js"></script>
+  <script defer src="vendor/InertiaPlugin.min.js"></script>
+  <script defer src="vendor/ScrambleTextPlugin.min.js"></script>
+  <script defer src="vendor/three.js"></script>
+  <script defer src="vendor/rapier.js"></script>
+  <script defer src="objects.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="wake.js"></script>
+  <script defer src="surfaces.js"></script>
+  <script defer src="playground.js"></script>
+  <script defer src="fold.js"></script>
+  <script defer src="flight.js"></script>
+  <script defer src="choreography.js"></script>
+  <script defer src="finish.js"></script>
+  <script defer src="studio.js"></script>
+  <script defer src="art/nave.js"></script>
+  <script defer src="art/covers.js"></script>
+  <script defer src="dealer.js"></script>
+  <script defer src="trick.js"></script>
+  <script defer src="episode.js"></script>
+  <script defer src="art/route.js"></script>
+  <script defer src="art/drives.js"></script>
+  <script defer src="field.js"></script>
+  <script defer src="flex.js"></script>
+  <script defer src="route.js"></script>
+  <script defer src="curves.js"></script>
+  <script defer src="math.js"></script>
+  <script defer src="binding.js"></script>
+</head>
+<body>
+  <a class="skip" href="#studio" data-cn="跳至个人介绍">Skip to my introduction</a>
+  <main id="top">
+    <section class="opening" aria-label="ESD_Episode">
+      <header>
+        <a href="#top" class="wordmark" aria-label="ESD_Episode"><span class="empty-set" aria-hidden="true"></span></a>
+        <nav class="direct" aria-label="Sections" data-label="页面章节">
+          <a href="#studio" data-cn="关于我">About</a>
+          <a href="#vex" data-cn="AI 与机器人">AI &amp; robotics</a>
+          <a data-local href="works.html" data-cn="我做的游戏">My games</a>
+          <a data-local href="making.html" data-cn="网站设计">Web design</a>
+          <a href="#magic" data-cn="数学与魔术">Math &amp; magic</a>
+          <a href="#learning" data-cn="学习">Learning</a>
+          <a href="#end" data-cn="联系">Contact</a>
+        </nav>
+        <nav class="tools" aria-label="Main">
+          <button id="language">EN</button>
+          <button class="pill dark menu-button" aria-haspopup="dialog" aria-controls="menu"><span data-cn="菜单">Menu</span><i class="hamburger"></i></button>
+        </nav>
+      </header>
+      <div class="lockup">
+        <h1 aria-label="ESD_Episode" class="ts-title"><span aria-hidden="true">ESD_<wbr>Episode</span></h1>
+        <p><span data-cn="我是 EasonDai。我和 AI 一起做游戏、">I'm EasonDai. I work with AI to build games,</span>
+          <span data-cn="设计网站，也给机器人写程序。">design websites and program robots.</span></p>
+        <div class="cover-actions">
+          <button class="shape-open" aria-haspopup="dialog" aria-controls="imprint" data-sculpt>
+            <i aria-hidden="true" class="empty-set"></i><span data-cn="捏个标志">Shape a mark</span>
+          </button>
+        </div>
+      </div>
+      <div class="playground">
+        <picture aria-hidden="true">
+          <source media="(max-aspect-ratio: 2/3)" srcset="art/hero-portrait.webp">
+          <source media="(max-aspect-ratio: 999/1000)" srcset="art/hero-medium.webp">
+          <source media="(min-aspect-ratio: 19/10)" srcset="art/hero-wide.webp">
+          <img class="cover" src="art/hero-landscape.webp" alt="" fetchpriority="high">
+        </picture>
+        <canvas id="toys" role="button" tabindex="0" aria-label="Move the symbols. Click or press Enter to scatter and recolor them." data-label="拨动空集符号，轻点或按回车键让它们散开并换色。"></canvas>
+      </div>
+      <div class="controls">
+        <a href="#studio" class="explore"><i class="arrow down"></i><span data-cn="翻开下一页">Turn the page</span></a>
+        <div class="colors" role="group" aria-label="Choose a colour" data-label="选择标志颜色">
+          <button aria-label="Vermilion" data-label="朱红" aria-pressed="true"><i></i></button>
+          <button aria-label="Cobalt" data-label="钴蓝" aria-pressed="false"><i></i></button>
+          <button aria-label="Lime" data-label="青柠" aria-pressed="false"><i></i></button>
+          <button aria-label="Rose" data-label="玫红" aria-pressed="false"><i></i></button>
+        </div>
+        <button id="motion"><span data-cn="暂停动效">Pause motion</span><i class="pause"></i></button>
+      </div>
+    </section>
+    <section id="studio" class="manifesto">
+      <canvas id="thread" aria-hidden="true"></canvas>
+      <div class="bio">
+        <h2 class="display reveal"><span><b data-cn="关于我">About me</b></span></h2>
+        <p class="description" data-cn="最近我一直在跟 AI 一起调试机器人的路线。有时候为了快零点几秒，一个弯就得试很多遍。平时我也做视觉设计，偶尔给朋友变个纸牌魔术。">Lately I’ve spent a lot of time tuning robot routes with AI. I’ll run a turn over and over for a few tenths of a second. I also do visual design and the occasional card trick for friends.</p>
+        <div class="local-time"><span data-cn="中国南京">Nanjing, China</span><span id="clock-face"></span></div>
+        <div class="profile-paths">
+          <a class="profile-link" href="profile.html" data-profile><span data-cn="一页认识我">My one-page profile</span><i class="arrow diagonal"></i></a>
+          <a class="profile-link" href="rgsg.html" data-local><span data-cn="我的校园文创">School shop</span><i class="arrow diagonal"></i></a>
+        </div>
+      </div>
+      <div class="lanyard">
+        <svg class="strap" viewBox="0 0 500 700" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ribbon" d="M100 -100 Q132 58 250 165 Q352 39 390 -100"/>
+          <path class="stitches" d="M100 -100 Q132 58 250 165 Q352 39 390 -100"/>
+        </svg>
+        <div class="pass-locator">
+          <button class="pass" aria-pressed="false" aria-label="Drag or turn over Eason's pass" data-label="拖动或翻转 Eason 的个人卡片">
+            <span class="clip-hook"></span>
+            <span class="plastic">
+              <span class="pass-a">
+                <i class="slot"></i>
+                <span class="pass-top">ESD_Episode <b>CN / NJ</b></span>
+                <span class="pass-logo"></span>
+                <span class="pass-name">EasonDai</span>
+                <span class="pass-line"><b data-cn="高中生">Student</b><i class="code"></i></span>
+              </span>
+              <span class="pass-b">
+                <i class="slot"></i>
+                <span class="pass-top">ESD_Episode <b>01 / 01</b></span>
+                <span class="pass-topics">AI<br>Games<br>Design<br>Magic</span>
+                <span class="pass-line">Nanjing<i class="empty-set"></i></span>
+              </span>
+            </span>
+          </button>
+        </div>
+        <span class="hold-tip"><span data-cn="拖动吊牌 · 轻点翻面">Drag the pass · Tap to flip</span><button data-peel hidden data-cn="揭下贴纸">Peel off</button></span>
+      </div>
+    </section>
+    <section id="vex" aria-labelledby="vex-title">
+      <div class="run-story">
+        <p class="rubric">VEX V5 <i></i> Override <span data-cn="线上技能赛">Virtual Skills</span></p>
+        <h2 id="vex-title"><span>47.80<small data-cn="秒">s</small></span><span data-cn="248 分满分">248 out of 248</span></h2>
+        <p class="placing" data-cn="我们在 VEX V5 线上技能赛初中组拿了第一，也获得了 VEX 世界锦标赛参赛资格。">Our team placed first in VEX V5 Virtual Skills, Middle School division. We also qualified for the VEX Robotics World Championship.</p>
+        <p class="run-notes" data-cn="有一次，机器人用 49.83 秒拿了满分。我想再快一点，就和 AI 一起在 MuJoCo 里反复试，改转弯的角度，也改机械臂抬起的时机。我们和第二名都拿了 248 分，榜单上我们多剩了 7 秒。">One full-score run took 49.83 seconds. Where could we save time? I used AI and MuJoCo to test different turns and when to lift the arm. We tied for points at 248, with seven more seconds left on our clock.</p>
+        <div class="code-tape" role="img" aria-label="Live robot readout from the replay. Position in millimetres, heading, arm angle and the latest program marker." data-label="机器人回放同步读数，依次为毫米坐标、朝向、机械臂编码器角度和最近的程序标记。">
+          <code aria-hidden="true"><span>x, y = <b>qX</b>(<em>MM</em>), <b>qY</b>(<em>MM</em>)</span><samp id="code-xy"></samp></code>
+          <code aria-hidden="true"><span>heading = <b>qH</b>()</span><samp id="code-yaw"></samp></code>
+          <code aria-hidden="true"><span>arm_motor.<b>position</b>(<em>DEGREES</em>)</span><samp id="code-arm"></samp></code>
+          <code aria-hidden="true"><span><b>pos</b>(<i id="code-mark"></i>)</span><samp id="code-at"></samp></code>
+        </div>
+        <a class="rank-link" href="https://events.vex.com/zh-CN/robot-competitions/vex-robotics-competition/virtualSkillsStandings" target="_blank" rel="noreferrer"><span data-cn="官方榜单 · Middle School 组 · 18559A">Standings · Middle School · 18559A</span><i class="arrow diagonal"></i></a>
+      </div>
+      <figure class="replay" data-scene="arena" data-engine="poster">
+        <div class="views">
+          <div role="group" aria-label="Camera" data-label="选择视角">
+            <button data-view="robot" aria-pressed="false"><b>Flex</b> <span data-cn="机器人">robot</span></button>
+            <button data-view="arena" aria-pressed="true" data-cn="全场">Field</button>
+            <button data-view="follow" aria-pressed="false" data-cn="跟拍">Follow</button>
+          </div>
+          <button id="expand" aria-haspopup="dialog" aria-controls="inspection" aria-label="Expand 3D view" data-label="放大查看"><svg viewBox="0 0 24 24" height="21" width="21" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg></button>
+        </div>
+        <div class="circuit">
+          <div class="still-model" aria-hidden="true"><svg id="still-route" viewBox="0 0 1020 900"><polyline/><circle r="14"/></svg></div>
+          <canvas id="trace-map" tabindex="0" role="img" aria-label="Flex robot and Override field. Drag or use arrow keys to rotate, plus and minus to zoom. Home resets." data-label="Flex 机器人与 Override 赛场。拖动或用方向键旋转，加减号缩放，Home 键复位。"></canvas>
+          <span class="phase-read" aria-hidden="true"></span>
+          <span class="placed" aria-hidden="true"><b id="pin-total">0</b> Pin · <b id="cup-total">0</b> Cup</span>
+          <div class="view-tools" role="group" aria-label="View controls" data-label="视图控制">
+            <button data-lens="in" aria-label="Zoom in" data-label="放大">+</button>
+            <button data-lens="home" aria-label="Reset view" data-label="重置视角"><svg viewBox="0 0 24 24" height="19" width="19" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.25 10a8 8 0 1 1 .65 6M4 4v6h6"/></svg></button>
+            <button data-lens="out" aria-label="Zoom out" data-label="缩小">−</button>
+          </div>
+        </div>
+        <div class="arm-rail">
+          <label for="lift" data-cn="机械臂">Arm lift</label><input type="range" id="lift" min="0" max="2000" value="1010" step="10">
+          <button id="grip" data-cn="合拢夹爪">Close claw</button>
+        </div>
+        <div class="route-controls">
+          <button id="route-play"><i class="play"></i><span data-cn="回放">Replay</span></button>
+          <input type="range" id="route-seek" min="0" max="4780" step="1" value="0" aria-label="Replay time" data-label="路线回放时间">
+          <output id="run-time" for="route-seek">0.00 s</output>
+        </div>
+        <div class="route-marks" role="group" aria-label="Jump to a toggle" data-label="跳到滚筒翻色">
+          <button data-stop="1607"><b>01</b><span data-cn="左侧">Left</span></button>
+          <button data-stop="3146"><b>02</b><span data-cn="下方">Bottom</span></button>
+          <button data-stop="3870"><b>03</b><span data-cn="右侧">Right</span></button>
+          <button data-stop="4422"><b>04</b><span data-cn="上方">Top</span></button>
+        </div>
+        <figcaption id="route-caption"></figcaption>
+      </figure>
+    </section>
+    <section id="work" aria-label="Games I made" data-label="我做的游戏">
+    <!-- features -->
+      <article class="issue downhill" id="downhill" aria-labelledby="downhill-title">
+        <div class="spread">
+          <picture class="still-cover" aria-hidden="true">
+            <source media="(orientation:portrait)" srcset="art/cover-0-m.webp">
+            <img src="art/cover-0.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+          <div class="cover-art" data-cover="0" aria-hidden="true"></div>
+          <div class="folio">
+            <a data-local href="works.html#loam">
+              <svg class="gamepad" viewBox="0 0 48 36" aria-hidden="true">
+                <path class="lead" pathLength="1" d="M24 10C21 5 29 6 28 3C27 .5 20.5 1.4 17.5 3.2"/>
+                <path class="shell" pathLength="1" d="M24 10C18 10 16 8 12.5 8C7 8 4.3 14 2.2 26C.7 34.8 6.6 36.1 11 30.7L15 26H33L37 30.7C41.4 36.1 47.3 34.8 45.8 26C43.7 14 41 8 35.5 8C32 8 30 10 24 10Z"/>
+                <path class="buttons" d="M10 17H18M14 13V21M32 19h.05M37 15h.05"/>
+              </svg>
+              <span data-cn="我做的游戏">Games I made</span>
+              <svg class="index-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 12.5 1.5M2 1.5h10.5V12"/></svg>
+            </a><i></i><span>Episode 01</span>
+          </div>
+          <h2 id="downhill-title" data-cn="山脊速降">LOAM</h2>
+          <a class="play-work" href="https://easondai.github.io/loam-downhill/" target="_blank" rel="noopener noreferrer">
+            <img src="art/games/0.jpg" alt="" width="1440" height="900" loading="lazy">
+            <span><strong>LOAM</strong><span data-cn="开始骑行">Ride now</span></span>
+            <i class="arrow diagonal" aria-hidden="true"></i>
+          </a>
+          <div class="tail"><span data-cn="划过山脊，抬起等高线">Trace the ridgeline</span><a href="#shooting">Episode 02 <i class="arrow down"></i></a></div>
+        </div>
+      </article>
+      <article class="issue shooting" id="shooting" aria-labelledby="shooting-title">
+        <div class="spread">
+          <picture class="still-cover" aria-hidden="true">
+            <source media="(orientation:portrait)" srcset="art/cover-1-m.webp">
+            <img src="art/cover-1.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+          <div class="cover-art" data-cover="1" aria-hidden="true"></div><div class="sight" aria-hidden="true"><i></i><i></i></div>
+          <div class="folio">
+            <a data-local href="works.html#riftline">
+              <svg class="gamepad" viewBox="0 0 48 36" aria-hidden="true">
+                <path class="lead" pathLength="1" d="M24 10C21 5 29 6 28 3C27 .5 20.5 1.4 17.5 3.2"/>
+                <path class="shell" pathLength="1" d="M24 10C18 10 16 8 12.5 8C7 8 4.3 14 2.2 26C.7 34.8 6.6 36.1 11 30.7L15 26H33L37 30.7C41.4 36.1 47.3 34.8 45.8 26C43.7 14 41 8 35.5 8C32 8 30 10 24 10Z"/>
+                <path class="buttons" d="M10 17H18M14 13V21M32 19h.05M37 15h.05"/>
+              </svg>
+              <span data-cn="我做的游戏">Games I made</span>
+              <svg class="index-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 12.5 1.5M2 1.5h10.5V12"/></svg>
+            </a><i></i><span>Episode 02</span>
+          </div>
+          <h2 id="shooting-title" data-cn="裂谷行动">RIFTLINE</h2>
+          <a class="play-work" href="https://easondai.github.io/riftline-fps/" target="_blank" rel="noopener noreferrer">
+            <img src="art/games/1.jpg" alt="" width="1440" height="900" loading="lazy">
+            <span><strong>RIFTLINE</strong><span data-cn="进入游戏">Play now</span></span>
+            <i class="arrow diagonal" aria-hidden="true"></i>
+          </a>
+          <div class="tail"><span data-cn="轻点，在扫描线上留下回波">Tap to send a pulse</span><a href="#infinity">Episode 03 <i class="arrow down"></i></a></div>
+        </div>
+      </article>
+      <article class="issue infinity" id="infinity" aria-labelledby="infinity-title">
+        <div class="spread">
+          <picture class="still-cover" aria-hidden="true">
+            <source media="(orientation:portrait)" srcset="art/cover-2-m.webp">
+            <img src="art/cover-2.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+          <div class="cover-art" data-cover="2" aria-hidden="true"></div>
+          <div class="folio">
+            <a data-local href="works.html#infinity">
+              <svg class="gamepad" viewBox="0 0 48 36" aria-hidden="true">
+                <path class="lead" pathLength="1" d="M24 10C21 5 29 6 28 3C27 .5 20.5 1.4 17.5 3.2"/>
+                <path class="shell" pathLength="1" d="M24 10C18 10 16 8 12.5 8C7 8 4.3 14 2.2 26C.7 34.8 6.6 36.1 11 30.7L15 26H33L37 30.7C41.4 36.1 47.3 34.8 45.8 26C43.7 14 41 8 35.5 8C32 8 30 10 24 10Z"/>
+                <path class="buttons" d="M10 17H18M14 13V21M32 19h.05M37 15h.05"/>
+              </svg>
+              <span data-cn="我做的游戏">Games I made</span>
+              <svg class="index-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 12.5 1.5M2 1.5h10.5V12"/></svg>
+            </a><i></i><span>Episode 03</span>
+          </div>
+          <h2 id="infinity-title" data-cn="无穷之境">INFINITY</h2>
+          <a class="play-work" href="https://easondai.github.io/infinity-zoom/" target="_blank" rel="noopener noreferrer">
+            <img src="art/games/2.jpg" alt="" width="1440" height="900" loading="lazy">
+            <span><strong>INFINITY</strong><span data-cn="滚动探索">Explore</span></span>
+            <i class="arrow diagonal" aria-hidden="true"></i>
+          </a>
+          <div class="tail"><span data-cn="移动磁场，改变轮廓">Move the magnetic field</span><a href="#echo">Episode 04 <i class="arrow down"></i></a></div>
+        </div>
+      </article>
+      <article class="issue echo" id="echo" aria-labelledby="echo-title">
+        <div class="spread">
+          <picture class="still-cover" aria-hidden="true">
+            <source media="(orientation:portrait)" srcset="art/cover-3-m.webp">
+            <img src="art/cover-3.webp" alt="" decoding="async" loading="lazy">
+          </picture>
+          <div class="cover-art" data-cover="3" aria-hidden="true"></div><button type="button" class="echo-call"><i class="signal-rings" aria-hidden="true"></i><span data-cn="点亮回声">Send an echo</span></button>
+          <div class="folio">
+            <a data-local href="works.html#echo">
+              <svg class="gamepad" viewBox="0 0 48 36" aria-hidden="true">
+                <path class="lead" pathLength="1" d="M24 10C21 5 29 6 28 3C27 .5 20.5 1.4 17.5 3.2"/>
+                <path class="shell" pathLength="1" d="M24 10C18 10 16 8 12.5 8C7 8 4.3 14 2.2 26C.7 34.8 6.6 36.1 11 30.7L15 26H33L37 30.7C41.4 36.1 47.3 34.8 45.8 26C43.7 14 41 8 35.5 8C32 8 30 10 24 10Z"/>
+                <path class="buttons" d="M10 17H18M14 13V21M32 19h.05M37 15h.05"/>
+              </svg>
+              <span data-cn="我做的游戏">Games I made</span>
+              <svg class="index-arrow" viewBox="0 0 14 14" aria-hidden="true"><path d="M1 13 12.5 1.5M2 1.5h10.5V12"/></svg>
+            </a><i></i><span>Episode 04</span>
+          </div>
+          <h2 id="echo-title" data-cn="最后一束光">ECHO</h2>
+          <a class="play-work" href="https://easondai.github.io/echo-cathedral/" target="_blank" rel="noopener noreferrer">
+            <img src="art/games/3.jpg" alt="" width="1440" height="900" loading="lazy">
+            <span><strong>ECHO</strong><span data-cn="进入教堂">Enter</span></span>
+            <i class="arrow diagonal" aria-hidden="true"></i>
+          </a>
+          <div class="tail"><span data-cn="轻点，让回声穿过拱门">Tap to echo through the nave</span><a href="#magic"><span data-cn="给你变个魔术">A trick for you</span> <i class="arrow down"></i></a></div>
+        </div>
+      </article>
+    <!-- /features -->
+    </section>
+    <section id="magic" aria-labelledby="magic-title">
+      <div class="trick-copy">
+        <div class="card-ranks">
+          <span class="pocket" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span data-cn="我喜欢给朋友变魔术。">I love doing magic for friends.</span>
+        </div>
+        <h2 id="magic-title" data-cn="默记一张。">Think of one.</h2>
+        <p id="clue" aria-live="polite" aria-atomic="true"></p>
+        <div class="game-actions">
+          <div class="phase" aria-hidden="true"><i></i><i></i><i></i></div>
+          <button id="shuffle"><span>↻</span><b data-cn="重新洗牌">Shuffle</b></button>
+        </div>
+      </div>
+      <div class="felt">
+        <div class="sleight" aria-hidden="true"></div>
+        <div class="hands" role="list" aria-label="Three rows of seven cards" data-label="三行牌，每行七张"></div>
+        <div class="prediction" hidden>
+          <div id="found" aria-hidden="true"></div>
+          <div class="trick-links">
+            <button id="again-trick" class="pill dark" data-cn="再来一次">Play again</button>
+            <button type="button" id="explain" class="under" data-cn="为什么是第 11 张？">Why card 11?</button>
+          </div>
+        </div>
+        <div class="proof" hidden>
+          <div class="proof-head">
+            <label for="position" data-cn="换一个起始位置试试">Try another starting position</label>
+            <output id="origin" for="position">1</output>
+          </div>
+          <input id="position" type="range" min="1" max="21" step="1" value="1">
+          <div id="trace" aria-hidden="true"></div>
+          <div id="proof-path" class="visually-hidden" role="status"></div>
+          <div class="trick-links">
+            <button id="return-card" class="under" data-cn="回看我的牌">See my card</button>
+            <button id="my-start" class="under" data-cn="回到原来的位置">My starting position</button>
+          </div>
+        </div>
+      </div>
+      <div class="row-answers" role="group" aria-describedby="clue" aria-label="Tell me the row number" data-label="只告诉我行号">
+        <button data-row="1" aria-keyshortcuts="1"><i aria-hidden="true"></i><span data-cn="第一行">Row 1</span></button>
+        <button data-row="2" aria-keyshortcuts="2"><i aria-hidden="true"></i><span data-cn="第二行">Row 2</span></button>
+        <button data-row="3" aria-keyshortcuts="3"><i aria-hidden="true"></i><span data-cn="第三行">Row 3</span></button>
+      </div>
+    </section>
+    <section id="learning" aria-labelledby="learning-title">
+      <div class="learning-lead">
+        <h2 id="learning-title" class="display reveal"><span><b data-cn="学习与竞赛">School &amp;</b></span><span><b data-cn="">competitions</b></span></h2>
+        <a class="school-plate" href="https://www.rgsgnj.com/" target="_blank" rel="noreferrer" aria-label="Royal Grammar School Guildford Nanjing">
+          <span class="college-print">
+            <i class="empty-set" aria-hidden="true"></i>
+            <img src="art/rgsg-nanjing.png" width="1974" height="1123" alt="南京市启元未来学校 · RGS Guildford Nanjing" loading="lazy">
+            <span class="centrefold-link"><b data-cn="学校主页">School website</b> ↗</span>
+            <i class="empty-set" aria-hidden="true"></i>
+          </span>
+        </a>
+      </div>
+      <div class="study-lines">
+        <div><h3 data-cn="高中">High school</h3><p>Royal Grammar School Guildford Nanjing</p></div>
+        <div><h3 data-cn="数学">Maths</h3><p><span data-cn="A Level · AMC 10B 全球前 5%，UKMT 团队数学挑战赛亚洲第三。">A Levels · Top 5% in AMC 10B and third in Asia as a team in the UKMT Team Maths Challenge.</span> <a class="math-visit" href="#amc10b" data-cn="看竞赛经历 ↗">See results ↗</a></p></div>
+        <div><h3 data-cn="机器人竞赛">Robotics</h3><p data-cn="VEX V5 线上技能赛初中组第一名，获得 VEX 世界锦标赛参赛资格。">First place in VEX V5 Virtual Skills, Middle School division. Qualified for the VEX Robotics World Championship.</p></div>
+      </div>
+      <a href="#process" class="profile-link"><span data-cn="下一页 · 标志设计">Next · Visual identity</span><i class="arrow down"></i></a>
+    </section>
+    <section id="process" aria-labelledby="process-title">
+      <div class="bench">
+        <div class="bench-copy">
+          <h2 class="display reveal" id="process-title"><span><b data-cn="空集">Inside</b></span><span><b data-cn="从线到面">the mark.</b></span></h2>
+          <p data-cn="这个网站也是我的一件设计作品。首页那些碰在一起的圆环，都来自我的空集标志。拖动中线，看看它的内部结构。">My mark is the empty set. The slash reaches past the circle. Pull the seam to see how light wraps around its edges.</p>
+          <div class="bench-links">
+            <button class="shape-open" aria-haspopup="dialog" aria-controls="imprint" data-sculpt>
+              <i aria-hidden="true" class="empty-set"></i><span data-cn="自己捏一个">Make your own</span>
+            </button>
+            <a class="making-link" data-local href="making.html"><span data-cn="拆开这个网站">Inside this site</span><i class="arrow diagonal" aria-hidden="true"></i></a>
+          </div>
+        </div>
+        <div class="specimen">
+          <div class="finish-figure" aria-hidden="true">
+            <div class="finish-static"><img src="art/chrome.webp" loading="lazy" alt=""><img src="art/mesh.webp" loading="lazy" alt=""></div>
+            <canvas id="finish"></canvas>
+          </div>
+          <div class="cut" aria-hidden="true"><span>↔</span></div>
+          <input id="compare" type="range" min="0" max="100" value="55" aria-label="Compare wireframe and polished metal" data-label="对比线框与抛光金属">
+          <div class="bench-labels"><span data-cn="线框">Wireframe</span><span data-cn="抛光金属">Polished metal</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="math" aria-labelledby="math-title">
+      <div class="math-stage">
+        <div class="math-sky" aria-hidden="true"></div>
+        <div class="math-focus" aria-hidden="true"></div>
+        <canvas id="curves" aria-hidden="true"></canvas>
+        <div class="math-folio">
+          <article class="math-leaf math-cover">
+            <img class="curve-print" src="art/curve-0.webp" width="920" height="920" alt="Trefoil knot" data-label="三叶结" loading="lazy">
+            <div class="math-copy">
+              <p class="math-key">A Level <i></i> Mathematics</p>
+              <h2 id="math-title"><span data-cn="数学之美">The beauty</span><b data-cn="">of maths</b></h2>
+              <div class="equations" aria-hidden="true">
+                <div><i>x</i> = sin <i>t</i> + 2 sin 2<i>t</i></div>
+                <div><i>y</i> = cos <i>t</i> − 2 cos 2<i>t</i></div>
+                <div><i>z</i> = −sin 3<i>t</i></div>
+              </div>
+              <a href="#amc10b" class="math-entry"><i class="arrow down"></i><span data-cn="往下看竞赛经历">Scroll to my competitions</span></a>
+            </div>
+          </article>
+          <article class="math-leaf amc" id="amc10b">
+            <img class="curve-print" src="art/curve-1.webp" width="920" height="920" alt="Möbius strip" loading="lazy">
+            <div class="math-copy">
+              <h3 class="math-key">AMC 10B <i></i> <span data-cn="美国数学竞赛">American Mathematics Competition</span></h3>
+              <p class="math-place"><span data-cn="全球前">Top worldwide</span></p>
+              <div class="math-result"><b>5</b><span>%</span></div>
+              <p class="math-name"><span data-cn="全球优秀奖">Distinction</span><em data-cn="Distinction">AMC 10B</em></p>
+              <a class="math-source" href="https://amc10.org.cn/ssgz" target="_blank" rel="noopener noreferrer"><span data-cn="查看奖项说明">Award criteria</span> ↗</a>
+            </div>
+          </article>
+          <article class="math-leaf tmc" id="tmc">
+            <img class="curve-print" src="art/curve-2.webp" width="920" height="920" alt="Three linked curves" loading="lazy">
+            <div class="math-copy">
+              <h3 class="math-key">UKMT <i></i> Team Maths Challenge</h3>
+              <p class="math-place"><span data-cn="团队亚洲排名">Team ranking in Asia</span></p>
+              <div class="math-result"><b>3</b><span>rd</span></div>
+              <p class="math-name"><span data-cn="英国全球轮 · 初中组">Global round in the UK</span></p>
+              <a class="math-source" href="https://ukmt.org.uk/team-challenges/team-mathematical-challenge" target="_blank" rel="noopener noreferrer"><span data-cn="英国数学基金会团队挑战赛">Middle school division</span> ↗</a>
+            </div>
+          </article>
+          <article class="math-leaf awards" id="awards">
+            <img class="curve-print" src="art/curve-3.webp" width="920" height="920" alt="Seven-lobed torus curve" loading="lazy">
+            <div class="math-copy">
+              <h3><span data-cn="七项金奖">Gold awards</span></h3>
+              <ol class="gold">
+                <li><b>JMC</b><span data-cn="英国初级数学挑战赛">Junior Mathematical Challenge</span><i aria-hidden="true"></i></li>
+                <li><b>IMC</b><span data-cn="英国中级数学挑战赛">Intermediate Mathematical Challenge</span><i aria-hidden="true"></i></li>
+                <li><b>SMC</b><span data-cn="英国高级数学挑战赛">Senior Mathematical Challenge</span><i aria-hidden="true"></i></li>
+                <li><b>UK Kangaroo</b><span data-cn="英国袋鼠数学挑战赛">UKMT Kangaroo</span><i aria-hidden="true"></i></li>
+                <li><b>AMC 8</b><span data-cn="美国数学竞赛">American Mathematics Competition</span><i aria-hidden="true"></i></li>
+                <li><b>Math Kangaroo</b><span data-cn="袋鼠数学">International Kangaroo</span><i aria-hidden="true"></i></li>
+                <li><b>Australian AMC</b><span data-cn="澳大利亚数学测评">Australian Mathematics Competition</span><i aria-hidden="true"></i></li>
+              </ol>
+              <div class="bpa"><span><span data-cn="商业实践">Business</span> <i>·</i> <span data-cn="BPA 商赛实战组">BPA practical track</span></span>
+                <a data-local href="rgsg.html"><span data-cn="我参与的校园文创">Our school shop</span> ↗</a>
+              </div>
+            </div>
+            <a class="math-sign" href="#flight" aria-label="Enter the light tunnel" data-label="进入光隧道"><i class="empty-set"></i></a>
+          </article>
+        </div>
+        <div class="math-foot">
+          <div class="math-figure" aria-hidden="true"><b>01</b><i></i><div>
+            <span data-cn="三叶结">Trefoil knot</span><span data-cn="莫比乌斯带">Möbius strip</span><span data-cn="三环链">Torus link</span><span data-cn="七瓣环面曲线">Seven-lobed torus curve</span>
+          </div></div>
+          <nav class="math-index jump-index" aria-label="Mathematics chapters" data-label="数学篇目录">
+            <a href="#math"><span data-cn="数学">Maths</span></a>
+            <a href="#amc10b">AMC 10B</a>
+            <a href="#tmc">TMC</a>
+            <a href="#awards"><span data-cn="金奖">Gold</span></a>
+            <i aria-hidden="true"></i>
+          </nav>
+        </div>
+      </div>
+    </section>
+    <section id="flight" aria-label="Afterimage">
+      <div class="flight-view">
+        <div class="portal"><img src="art/flight.webp" loading="lazy" class="cover" alt=""><canvas id="rings" aria-hidden="true"></canvas></div>
+        <h2><span data-cn="穿过">Through</span> <span data-cn="光的隧道">the light.</span></h2>
+        <a class="dive" href="#end"><i class="arrow down"></i><span data-cn="滚动穿越">Scroll to fly</span></a>
+        <i class="empty-set exit-sign" aria-hidden="true"></i>
+        <a class="again" href="#end"><span data-cn="打个招呼">Say hello</span><i class="arrow down"></i></a>
+      </div>
+    </section>
+
+    <footer id="end">
+      <div class="end-lead">
+        <h2 data-cn="来封信吧。">Say hello.</h2>
+        <a href="#top" class="wordmark" aria-label="ESD_Episode"><i class="empty-set"></i></a>
+      </div>
+      <div class="contact-line">
+        <a id="mail" href="mailto:daiyicheng153@icloud.com">daiyicheng153@icloud.com</a>
+        <button id="copy" aria-live="polite" data-cn="复制邮箱">Copy email</button>
+      </div>
+      <nav class="issue-links" aria-label="Cover" data-label="封面">
+        <span class="sign-off">EasonDai</span>
+        <a href="#top" class="back"><span data-cn="回到封面">Cover</span><i class="arrow up"></i></a>
+      </nav>
+    </footer>
+  </main>
+  <canvas id="wake" aria-hidden="true"></canvas>
+  <dialog id="imprint" aria-label="Shape a mark" data-label="捏个标志">
+    <button class="stamp-close close" data-close aria-label="Close" data-label="关闭" autofocus><i></i></button>
+    <div id="stamp-stage"></div>
+  </dialog>
+  <dialog id="inspection" aria-label="Flex robot and Override field" data-label="Flex 机器人与 Override 赛场"></dialog>
+  <dialog id="menu" aria-label="Menu" data-label="菜单">
+    <div class="menu-top"><span data-cn="目录">Contents</span><button class="close" data-close aria-label="Close" data-label="关闭"><i></i></button></div>
+    <nav>
+      <a href="#top"><span data-cn="封面">Cover</span><i class="arrow diagonal"></i></a>
+      <a href="#studio"><span data-cn="关于我">About me</span><i class="arrow diagonal"></i></a>
+      <a href="#vex"><span data-cn="AI 与机器人">AI &amp; robotics</span><i class="arrow diagonal"></i></a>
+      <a data-local href="works.html"><span data-cn="我做的游戏">My games</span><i class="arrow diagonal"></i></a>
+      <a data-local href="making.html"><span data-cn="网站设计">Web design</span><i class="arrow diagonal"></i></a>
+      <a data-local href="rgsg.html"><span data-cn="校园文创">RGSG Studio</span><i class="arrow diagonal"></i></a>
+      <a href="#magic"><span data-cn="纸牌魔术">Card magic</span><i class="arrow diagonal"></i></a>
+      <a href="#learning"><span data-cn="学习与竞赛">School</span><i class="arrow diagonal"></i></a>
+      <a href="#process"><span data-cn="空集标志">The mark</span><i class="arrow diagonal"></i></a>
+      <a href="#math"><span data-cn="数学之美">Mathematics</span><i class="arrow diagonal"></i></a>
+      <a href="#end"><span data-cn="联系">Contact</span><i class="arrow diagonal"></i></a>
+    </nav>
+    <div class="menu-actions"><button id="menu-motion" data-cn="暂停动效">Pause motion</button></div>
+  </dialog>
+</body>
+</html>

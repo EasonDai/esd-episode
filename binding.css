@@ -1,0 +1,107 @@
+/* Shared objects belong to the two adjacent sections. The overlay is
+   presentation only. Its contents live just for the overlapping interval. */
+#learning{display:grid;grid-template-columns:48fr 46fr;grid-template-areas:"title school" "body school" "next school";align-content:center;align-items:center;gap:0 6%;padding-block:max(67px,6.1svh)}
+.learning-lead{display:contents}
+#learning-title{grid-area:title;font-size:min(7.3vw,13svh);margin-bottom:.49em}
+#learning-title:lang(zh-CN){font-size:min(7vw,12svh);letter-spacing:-.066em}
+#learning-title:lang(zh-CN) span:has(>b:empty){display:none}
+.study-lines{grid-area:body}
+.study-lines>div{grid-template-columns:27fr 73fr;gap:3%;padding-block:clamp(16px,1.6vw,42px)}
+.study-lines p,.study-lines p:lang(zh-CN){font-size:clamp(17px,1.46vw,34px);text-wrap:pretty}
+.study-lines>div:first-child p{font-size:clamp(27px,2.65vw,68px)}
+.study-lines h3{font-size:clamp(15px,1.26vw,28px)}
+#learning>.profile-link{grid-area:next;justify-self:start}
+.learning-lead .school-plate{grid-area:school;display:block;position:relative;width:min(28.8vw,45svh,630px);aspect-ratio:5/7;margin:0;justify-self:center;rotate:6deg;container-type:inline-size;transition:rotate .8s var(--ease)}
+@media(hover:hover){html:not(.paused) .school-plate:hover{rotate:2deg}}
+.college-print{width:100%;height:100%;background:linear-gradient(123deg,#fffef9 0,#faf9f2 62%,#edeae0);position:relative;display:grid;place-items:center;overflow:hidden;isolation:isolate;border-radius:7.8%/5.56%;box-shadow:0 1.2cqw .2cqw #c6c0b0,0 2cqw 4cqw #20180321,2cqw 9cqw 14cqw -3cqw #25210f26;color:#164031}
+.college-print:before,.college-print:after{content:"";position:absolute;inset:3.6cqw;border:1px solid #4160547d;border-radius:5cqw;pointer-events:none}
+.college-print:after{inset:4.72cqw;border-radius:4.05cqw;border-color:#204a3145;background:radial-gradient(ellipse at center,transparent 37%,#cab87b0c 62%,transparent 70%)}
+.college-print img,.learning-lead .college-print img{width:91%;height:auto;display:block;position:relative;z-index:1;mix-blend-mode:multiply}
+.college-print .empty-set{position:absolute;top:9cqw;left:9cqw;font-size:10cqw}
+.college-print .empty-set:last-child{top:auto;left:auto;bottom:9cqw;right:9cqw}
+.centrefold-link{position:absolute;bottom:22%;font:510 4.15cqw/1 var(--reading)}
+.centrefold-link b{font-weight:inherit;border-bottom:1px solid;padding-bottom:.16em}
+@media(orientation:portrait),(max-width:780px){
+ #learning{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "school" "body" "next";padding-block:clamp(62px,8svh,100px) 5svh}
+ #learning-title,#learning-title:lang(zh-CN){font-size:min(12vw,7.7svh);margin-bottom:.51em}
+ .learning-lead .school-plate{width:min(45vw,24.5svh);margin:1svh 0 4.3svh;rotate:5deg}
+ .centrefold-link{font-size:5.5cqw;bottom:19%}
+ .study-lines>div{display:grid;grid-template-columns:25fr 75fr;gap:3.9%;padding-block:clamp(11px,2svh,24px)}
+ .study-lines h3{font-size:clamp(14px,3.6vw,25px);margin:0;letter-spacing:-.02em}
+ .study-lines p,.study-lines p:lang(zh-CN){font-size:clamp(15px,4.07vw,25px);line-height:1.45}
+ .study-lines>div:first-child p{font-size:clamp(20px,5.6vw,34px);line-height:1.1}
+}
+@media(max-height:540px) and (orientation:landscape){
+ #learning{padding-block:45px}
+ .study-lines>div{padding-block:11px}
+ .study-lines>div:first-child p{font-size:23px}
+ .study-lines p,.study-lines p:lang(zh-CN){font-size:15px}
+ .study-lines h3{font-size:14px}
+}
+main{overflow-x:clip}
+html.bound #flight{z-index:2}
+html.bound #end{min-height:100svh}
+html.bound #work{pointer-events:none}
+html.bound .spread{pointer-events:auto}
+html.bound :is(#process,#end,#magic,#learning){overflow:clip}
+.rising-stock{position:absolute;inset:0;width:100%;height:100vh;height:100dvh;pointer-events:none}
+.finish-figure .corner-proof{position:absolute;top:50%;left:50%;translate:-50% -50%;color:#164031;pointer-events:none}
+.finish-figure .corner-proof[hidden],.finish-figure:has(#finish.ready) .corner-proof{display:none}
+.next-sample{display:none}
+html.bound .echo .next-sample{display:block;width:1.74em;aspect-ratio:5/7;background:#fff5de url("art/card-back.svg") center/100% 100%;border-radius:7.8% / 5.56%;rotate:9deg;box-shadow:-3px 1px 0 #fff9e6,-4px 2px 0 #bd493c,-6px 3px 0 #ffedd8;flex:none}
+.turn-line{position:absolute;top:0;left:0;width:100%;height:22svh;pointer-events:none;z-index:2;overflow:visible}
+.travel-stage{position:fixed;inset:0;pointer-events:none;z-index:3;overflow:clip;perspective:1500px;container-type:inline-size;contain:layout paint}
+.travel-stage:empty{display:none}
+.in-transit{position:absolute;top:0;left:0;transform-style:preserve-3d;transform-origin:center;pointer-events:none;display:block}
+.traveller-side{position:absolute;inset:0;display:block;backface-visibility:hidden;-webkit-backface-visibility:hidden;container-type:inline-size}
+.traveller-side>.playing-card{height:100%;box-shadow:0 .6cqw .28cqw #cecabb,0 2cqw 4cqw #0b1b1940}
+.traveller-side.back{transform:rotateY(180deg);background:#fff5de url('art/card-back.svg') center/100% 100%;border-radius:7.8% / 5.56%;box-shadow:0 .3cqw .03cqw #b6b1a4,0 1.24cqw 2cqw -.44cqw #06171350}
+.traveller-side.back:after,.air-deal .reverse-side:after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,transparent 32%,#fffbee7a 47%,transparent 60%) var(--shine,0%) 50% / 325% 100%;mix-blend-mode:screen}
+.air-deal{position:absolute;inset:0;perspective:1250px}
+.air-deal .flight-card{container-type:inline-size}
+.air-deal .reverse-side{box-shadow:0 .45cqw .13cqw #be9b76,0 2cqw 4cqw #0b1b195c}
+.air-deal .playing-card{box-shadow:0 1.3cqw .3cqw #d2ceb9,0 3.2cqw 9cqw #001a1952}
+#magic[data-dealing] .hands{visibility:hidden}
+#magic[data-dealing] :is(.row-answers,#shuffle){pointer-events:none}
+.travel-stage .folio{position:absolute;z-index:3;left:var(--gap);right:auto;color:#fff;mix-blend-mode:difference;pointer-events:none}
+.travel-stage .folio a{pointer-events:auto}
+.travel-stage .folio span:last-child{display:inline-flex;white-space:nowrap;overflow:hidden}
+.held-mark{position:absolute;inset:0;width:100%;height:100%;display:grid;place-items:center}
+.held-mark i{display:block;height:100%;width:100%;color:var(--color)}
+.in-transit>.pass-logo{width:100%;height:100%}
+.travel-stage .folio{font-size:clamp(15px,1.33vw,27px)}
+.travel-stage[data-for="shooting"],.travel-stage[data-for="echo"],.travel-stage[data-for="infinity"]{contain:layout;mix-blend-mode:difference}
+.travel-stage[data-for] .folio{color:#fff!important;mix-blend-mode:normal}
+@media(orientation:portrait),(max-width:710px){.travel-stage .folio{font-size:clamp(13px,3.35vw,20px)}}
+html.bound .playground.is-pinned{z-index:3;pointer-events:none}
+html.bound .playground.is-pinned #toys{pointer-events:none}
+.playground:has(#toys.ready) picture{visibility:hidden}
+.exit-sign{position:absolute;width:34vmin;aspect-ratio:1.14;opacity:0;pointer-events:none;color:var(--color);filter:drop-shadow(0 3px 14px #05030a15)}
+.flight-view .again{bottom:13%;font-size:clamp(29px,5.6vmin,102px)}
+#inspection[open]>.replay{opacity:1!important}
+@media(max-width:690px){.echo .tail{gap:.26em}.echo .tail>span{max-width:44%;text-wrap:balance}.travel-stage{perspective:960px}}
+@media(max-width:375px){.echo .tail{font-size:12px}}
+html.paused .travel-stage{display:none}
+
+/* Stock is never a zero-thickness plane when viewed from either edge. */
+.card-stock{--thickness:clamp(1.55px,.216vw,2.8px)}
+.card-stock:before,.card-stock:after{content:"";position:absolute;top:5.55%;bottom:5.55%;left:0;width:var(--thickness);background:linear-gradient(90deg,#faf1da 18%,#ae653a 33%,#efe5c3 57%,#fff9ea 76%);transform:translateX(-50%) rotateY(-90deg)}
+.card-stock:after{left:100%;transform:translateX(-50%) rotateY(90deg)}
+.card-stock>.traveller-side:first-child{transform:translateZ(calc(var(--thickness) / 2))}
+.card-stock>.traveller-side.back{transform:rotateY(180deg) translateZ(calc(var(--thickness) / 2))}
+.card-stock .back .foil{position:absolute;left:50%;top:50%;translate:-50% -50%;width:37.55%;aspect-ratio:596/520;background:linear-gradient(118deg,#ffdfaa 25%,#cb9752 38%,#fff4c5 44%,#fffef2 47%,#ffe39d 50%,#e6b270 56%,#ffe7c7 73%) 95% 50%/310% 100%}
+.card-stock .seal-rim{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff9ce;stroke-width:1.84;stroke-linecap:round;stroke-dasharray:.184 .816}
+.card-stock .seal-rim circle+circle{stroke-width:1.16;stroke-dasharray:.084 .916}
+.card-stock>.traveller-side:first-child:after{content:"";display:block;position:absolute;inset:0;pointer-events:none;border-radius:7.8% / 5.56%;background:linear-gradient(108deg,transparent 42%,#fffbe968 47%,#fffefa90 48%,transparent 54%) var(--gloss,95%) 50%/325% 100%}
+
+
+/* The bright rim is attached to the inner edge of each moving sheet. */
+.seam-leaves{position:absolute;inset:0 0 auto;z-index:-1;pointer-events:none;overflow:clip;--lit:0}
+.seam-half{position:absolute;top:0;width:calc(50% + .35px);height:100%;background:var(--color);will-change:transform}
+.left-edge{left:0;--normal:to left}
+.right-edge{right:0;--normal:to right}
+.seam-half:after{content:"";position:absolute;inset:0;opacity:var(--lit);background:linear-gradient(var(--normal),#f6f9ff 0,#fff9 1.5px,#9bddff4d 4px,#1f120e36 8px,#481d0908 7%,transparent 22%);box-shadow:0 0 20px #bde8ff92,0 0 80px #85c9ff4f}
+#flight .flight-view h2,#flight .dive{color:#fffdf3;text-shadow:0 3px 25px #02031086,0 1px 4px #0b0b1299}
+#flight .flight-view{background:#080912}
+#flight .dive{bottom:4.9svh}
+

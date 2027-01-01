@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-24 -24 48 48">
+  <defs><path id="p" d="M-8 2V-14C-8-25 8-25 8-14V2Z"/></defs>
+  <mask id="hole"><rect x="-24" y="-24" width="48" height="48" fill="white"/><circle r="4"/></mask>
+  <g fill="#ff521c" transform="rotate(17)" mask="url(#hole)">
+    <use href="#p"/><use href="#p" transform="rotate(72)"/><use href="#p" transform="rotate(144)"/>
+    <use href="#p" transform="rotate(216)"/><use href="#p" transform="rotate(288)"/>
+  </g>
+</svg>

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>数学之美 — ESD_Episode</title>
+  <link rel="icon" href="art/episode.svg" type="image/svg+xml">
+  <script>
+    const target=new URL('index.html',location.href);
+    const lang=new URLSearchParams(location.search).get('lang');
+    if(lang==='en'||lang==='zh-CN')target.searchParams.set('lang',lang);
+    target.hash=location.hash==='#results'?'amc10b':'math';
+    location.replace(target.href);
+  </script>
+</head>
+<body><a href="index.html#math">数学之美 ↗</a></body>
+</html>

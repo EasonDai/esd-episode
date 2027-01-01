@@ -1,0 +1,100 @@
+/* One plate per work. Four shorter 107svh tracks replace three 142svh tracks. */
+.folio a{display:inline-flex;align-items:center;gap:.5em;min-height:44px;pointer-events:auto;font-weight:620;transform-origin:0 50%;white-space:nowrap}
+.folio svg{overflow:visible;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;transition:transform .39s var(--ease)}
+.folio .gamepad{width:1.96em;height:1.47em;stroke-width:2.7}
+.gamepad .lead,.gamepad .shell{stroke-dasharray:1;stroke-dashoffset:0}
+.gamepad .buttons{transform-origin:center;transform-box:fill-box}
+.gamepad circle{display:none}
+.folio .index-arrow{width:.76em;height:.76em;stroke-width:1.7;margin-left:-.09em}
+.folio a:hover .index-arrow{transform:translate(.18em,-.18em)}
+.folio a:hover .gamepad{transform:rotate(-11deg) translateY(-.05em)}
+.folio>a:hover span{text-decoration:underline;text-underline-offset:.32em}
+.folio>i{transform-origin:left}
+@media(min-width:880px) and (min-height:540px){
+ .folio a{font-size:1.22em}
+}
+@media(min-width:368px) and (max-width:879px) and (orientation:portrait){
+ .folio a{font-size:1.1em}
+}
+@media(max-width:365px){
+ .folio:lang(en) i{width:1.3em}
+ .folio:lang(en) .index-arrow{display:none}
+}
+.tail>span{font-weight:500}
+.play-work{position:absolute;z-index:2;display:flex;align-items:center;gap:1.18em;min-height:56px;left:var(--edge);bottom:21%;pointer-events:auto;font:520 clamp(15px,1.22vw,28px)/1.2 var(--reading);letter-spacing:-.01em;isolation:isolate}
+.play-work img{display:block;width:clamp(96px,9.95vw,239px);height:auto;border-radius:.47em;outline:1px solid #fffff645;object-fit:cover;box-shadow:0 .68em 2em #0005;transition:transform .6s var(--ease);transform-origin:18% 62%}
+.play-work strong,.play-work>span>span{display:block}
+.play-work strong{font:640 1.14em/1.2 var(--reading);letter-spacing:-.026em}
+.play-work>span>span{margin-top:.28em;font-size:.95em;line-height:1.25}
+.play-work i{font-size:1.2em}
+.play-work:focus-visible,.folio a:focus-visible,.tail a:focus-visible{outline-color:currentColor}
+.play-work:active{scale:.98}
+.shooting .play-work{top:21%;bottom:auto}
+.shooting h2{font-size:min(14.5vw,29svh)}
+.infinity .play-work{bottom:16%;left:50%;translate:-50% 0;white-space:nowrap}
+.infinity .play-work img{box-shadow:0 .38em 1.2em #30236429}
+.infinity .spread h2{font-size:min(15.9vw,29svh);top:29%}
+.echo{--ground:#020d18;color:#e5fcff}
+.echo .spread h2{top:25%;left:var(--edge);font:420 min(18.3vw,30svh)/1 "Baskerville","Times New Roman",serif;letter-spacing:-.06em;color:#f1fcff}
+.echo .spread h2:lang(zh-CN){font:520 min(12.85vw,24svh)/1.1 "Songti SC",STSong,"Noto Serif CJK SC",serif;letter-spacing:-.055em}
+@media(hover:hover) and (pointer:fine){
+ html:not(.paused) .play-work:hover img,html:not(.paused) .play-work:focus-visible img{transform:translateY(-6%) rotate(-6deg) scale(1.09)}
+ .play-work:hover>span>span{text-decoration:underline;text-underline-offset:.22em}
+ .play-work:hover i{translate:4px -4px}
+}
+@media(orientation:portrait),(max-width:710px){
+ .issue .spread h2{font-size:18.8vw}
+ .issue.downhill h2{font-size:28vw;top:25%}
+ .issue.shooting h2{bottom:27%}
+ .issue .spread h2:lang(zh-CN){font-size:20.5vw}
+ .infinity .spread h2,.infinity .spread h2:lang(zh-CN){top:33%}
+ .echo .spread h2{font-size:29vw}
+ .echo .spread h2:lang(zh-CN){font-size:17.3vw;top:32%}
+ .play-work{bottom:23%;gap:1em}
+ .play-work img{width:clamp(96px,27vw,185px)}
+ .infinity .play-work{bottom:23%}
+ .folio{top:4svh}
+ .tail{font-size:clamp(12.5px,3.3vw,18px);bottom:4svh}
+}
+@media(orientation:landscape) and (max-height:560px){
+ .play-work{font-size:13px;bottom:18%}
+ .play-work img{width:min(11vw,22svh)}
+ .shooting .play-work{top:22%}
+ .shooting h2{bottom:20%}
+ .infinity .play-work{bottom:14%}
+ .tail,.folio{font-size:13px}
+ .folio{top:3svh}
+ .tail{bottom:1svh}
+ .echo .spread h2:lang(zh-CN){font-size:20.5svh}
+}
+@media(max-width:366px){.folio i{width:1.7em}.tail{font-size:12px}.tail a{gap:.42em}.folio{gap:.77em}}
+@media(prefers-reduced-motion:reduce){.play-work img,.folio a svg{transition:none}}
+/* ECHO uses the project's actual nave, rose window, bell and reflected floor. */
+.echo .nave{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .52s var(--ease)}
+.echo .nave.ready{opacity:1}
+.echo .spread h2:lang(zh-CN){font-size:min(10.35vw,20svh);top:30%;letter-spacing:-.035em}
+.echo .spread:after{background:linear-gradient(90deg,#010c1ba1 0,transparent 57%),linear-gradient(0deg,#001021aa,transparent 27%);pointer-events:none}
+.echo .spread .play-work{bottom:23%}
+.echo-call{position:absolute;z-index:2;display:none;align-items:center;justify-content:center;gap:.35em;bottom:19.8%;left:67%;translate:-50% 0;min-height:52px;padding:0 1.32em 0 0;border:1px solid #b7f4ff75;border-radius:60px;color:#d8faff;background:#03152399;backdrop-filter:blur(5px);font:520 clamp(15px,1.22vw,27px)/1.1 var(--reading);transition:background .26s var(--ease),border-color .35s}
+.echo-call:focus-visible{outline-color:#ebfffc}
+.echo.has-nave .echo-call{display:flex}
+.echo-call:hover{background:#082635cc;border-color:#b8ffff}
+.signal-rings{display:block;width:3.79em;height:3.79em}
+.signal-rings>div{display:block;border-radius:50%}
+.echo-call span{white-space:nowrap}
+@media(orientation:portrait),(max-width:710px){
+ .echo .spread h2:lang(zh-CN){font-size:15vw;top:21%}
+ .echo .spread h2{top:18%}
+ .echo .spread .play-work{bottom:16%}
+ .echo-call{bottom:16%;left:auto;right:var(--edge);translate:none;font-size:13px;gap:.1em;padding-right:.9em;min-height:46px}
+ .signal-rings{width:3.32em;height:3.32em}
+ .echo .spread .play-work{font-size:14px;gap:.72em}
+ .echo .spread .play-work img{width:21vw}
+ .echo .spread:after{background:linear-gradient(180deg,#010c1b9e,transparent 41%,transparent 63%,#010c1bcd 92%)}
+}
+@media(max-width:372px){.echo-call{font-size:12px;padding-right:.73em}.echo .spread .play-work{font-size:13px;gap:.54em}}
+@media(orientation:landscape) and (max-height:540px){
+ .echo-call{bottom:20%;font-size:13px;min-height:42px}
+ .signal-rings{width:3.1em;height:3.1em}
+ .echo .spread .play-work{bottom:18%}
+}

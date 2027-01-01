@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 200 280">
+ <defs>
+  <pattern id="net" width="14" height="14" patternUnits="userSpaceOnUse">
+   <path d="M7 0 14 7 7 14 0 7Z" fill="none" stroke="#fbc3a6" stroke-width=".67"/>
+   <circle cx="7" cy="7" r=".97" fill="#f8e0b7"/>
+  </pattern>
+  <path id="leaf" d="M100 46C57 48 57 101 100 111C143 101 143 48 100 46Z" stroke="#ffceab" stroke-width=".7" fill="none"/>
+  <g id="flourish" fill="none" stroke="#ffe7c7">
+    <path d="M22 85V30Q22 22 30 22H83M22 58C38 44 59 53 45 73C36 87 26 64 39 63M44 23C27 53 64 51 65 23M45 40 26 23M22 42 42 22M64 46C80 41 89 37 100 20" stroke-width="1.95"/>
+    <path d="M21 102Q27 78 45 79Q45 96 21 102M29 94Q40 66 61 70M29 43Q49 29 70 52" stroke-width=".97"/>
+    <path d="M47 48 52 38 57 48 52 58Z" fill="#ffe7c7"/>
+  </g>
+  <g id="pair"><use xlink:href="#flourish"/><use xlink:href="#flourish" transform="translate(200) scale(-1 1)"/></g>
+ </defs>
+ <rect width="200" height="280" rx="14" fill="#fff9ed"/>
+ <rect x="9" y="9" width="182" height="262" rx="9" fill="#b73128"/>
+ <rect x="15" y="15" width="170" height="250" rx="7" fill="url(#net)" stroke="#ffe0bf" stroke-width="2.2"/>
+ <use xlink:href="#pair"/><use xlink:href="#pair" transform="rotate(180 100 140)"/>
+ <g fill="#b73128" stroke="#ffe0bc"><path stroke-width="2" d="M100 30Q149 78 177 140Q149 202 100 250Q51 202 23 140Q51 78 100 30Z"/>
+ <path d="M100 35Q145 79 172 140Q145 201 100 245Q55 201 28 140Q55 79 100 35Z"/></g>
+ <circle cx="100" cy="140" r="68" fill="#b73128" stroke="#ffe4c5" stroke-width="2"/>
+ <use xlink:href="#leaf" transform="rotate(0.00 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(12.86 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(25.71 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(38.57 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(51.43 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(64.29 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(77.14 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(90.00 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(102.86 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(115.71 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(128.57 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(141.43 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(154.29 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(167.14 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(180.00 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(192.86 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(205.71 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(218.57 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(231.43 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(244.29 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(257.14 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(270.00 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(282.86 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(295.71 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(308.57 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(321.43 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(334.29 100 140) translate(0 29)"/>
+ <use xlink:href="#leaf" transform="rotate(347.14 100 140) translate(0 29)"/>
+ <circle cx="100" cy="140" r="47" stroke="#ffe7c7" stroke-width="1.7" fill="#b73128"/>
+ <circle cx="100" cy="140" r="43" stroke="#ffe7c7" stroke-width="1.2" stroke-dasharray="1 3" fill="none"/>
+ <path transform="translate(100 140) scale(.126) translate(-536 -429)" fill-rule="evenodd" fill="#ffe7c7" d="M694 230L750 179.5L828 181L737 273A253 253 0 0 1 381 628L323 682L244 681L338 585A253 253 0 0 1 694 230Z M650.5 274A191 191 0 0 0 383 539Z M426 583A191 191 0 0 0 695 318Z"/>
+</svg>

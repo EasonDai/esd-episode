@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2ee">
+  <meta name="description" content="我是 EasonDai。亲手拆开 ESD_Episode 的立体标志、鼠标水纹和纸牌转场，看看我怎样设计这本能玩的个人杂志。">
+  <title>拆开这个网站 — ESD_Episode</title>
+  <link rel="icon" href="art/episode.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/instrument-sans.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="making.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/three.js"></script>
+  <script defer src="objects.js"></script>
+  <script defer src="finish.js"></script>
+  <script defer src="dealer.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="wake.js"></script>
+  <script defer src="surfaces.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="making.js"></script>
+</head>
+<body data-title-cn="拆开这个网站" data-title-en="Inside this site">
+  <header>
+    <a data-local class="identity" href="index.html#top"><img src="art/episode.svg" alt="" width="44" height="39"> ESD_Episode</a>
+    <nav>
+      <button id="language" aria-label="Switch to English">EN</button>
+      <a data-local class="return" href="index.html#top"><i aria-hidden="true">←</i><span data-cn="个人主页">Home</span></a>
+    </nav>
+  </header>
+  <main>
+    <div class="intro">
+      <h1 data-cn="拆开这个网站">Inside this site</h1>
+      <p data-cn="这是我和 AI 一起做的个人杂志。翻页时，滚轮控制着镜头。停在半路，就能看见两个场景是怎么接起来的。">I built this interactive magazine with AI. Scrolling moves the camera. Stop halfway through a page turn to see how the two scenes fit together.</p>
+    </div>
+    <div class="index">
+      <div class="contents" role="tablist" aria-label="Design studies" data-label="设计手记">
+        <button type="button" id="choose-mark" role="tab" aria-selected="true" aria-controls="note-mark" data-key="mark"><b>01</b><span data-cn="空集的厚度">Giving ∅ depth</span></button>
+        <button type="button" id="choose-water" role="tab" aria-selected="false" aria-controls="note-water" data-key="water" tabindex="-1"><b>02</b><span data-cn="指尖的水纹">A wake of light</span></button>
+        <button type="button" id="choose-turn" role="tab" aria-selected="false" aria-controls="note-turn" data-key="turn" tabindex="-1"><b>03</b><span data-cn="翻页的那张牌">One card, two pages</span></button>
+      </div>
+      <div class="notes" aria-live="polite">
+        <section id="note-mark" role="tabpanel" aria-labelledby="choose-mark">
+          <p data-cn="我的标志是数学里的空集。封面上，每个 ∅ 都有厚度，会互相碰撞。这里把光照和线框并排放在一起，拖动分界线就能看清圆环的结构。">My mark is the empty set. On the cover, each ∅ has depth and collides with the others. Slide the divider to see the wireframe beneath the metal.</p>
+          <a data-local href="index.html#top"><span data-cn="去封面拨一拨">Try the cover</span> ↗</a>
+        </section>
+        <section id="note-water" role="tabpanel" aria-labelledby="choose-water" hidden>
+          <p data-cn="水纹会折射下面的字。慢慢划过字面，笔画只弯一点。快速掠过再停下，余波还会往外散。">The ripples refract the letters underneath. Trace a word slowly to see its edges bend. Flick across it and watch the wake spread after you stop.</p>
+          <a data-local href="index.html#studio"><span data-cn="回到杂志试试">Try it in the magazine</span> ↗</a>
+        </section>
+        <section id="note-turn" role="tabpanel" aria-labelledby="choose-turn" hidden>
+          <p data-cn="从魔术翻到学校那一页，牌一直留在你眼前。等牌背的 ∅ 转向你，另一面就换成了校徽。试着慢慢倒回去。">As you scroll from magic to school, the card stays in view. When the ∅ on the back faces you, the other side changes into my school crest. Try winding it back.</p>
+          <a data-local href="index.html#magic"><span data-cn="看我变个魔术">See the trick</span> ↗</a>
+        </section>
+      </div>
+    </div>
+    <div class="study">
+      <div class="bench" data-study="mark" data-dry>
+        <div class="plate sculpture" aria-hidden="true">
+          <div class="drawing"><i></i><i></i></div>
+          <div class="paper-model"><i></i><i></i><i></i></div>
+          <canvas id="sculpture"></canvas>
+        </div>
+        <div class="plate wet" hidden aria-hidden="true">
+          <canvas id="type-print"></canvas><canvas id="wave-print"></canvas>
+        </div>
+        <div class="plate cut" hidden aria-hidden="true">
+          <div class="sheet"></div>
+          <div class="register"><i></i><i></i></div>
+          <div class="flip">
+            <div class="side front">
+              <div class="ace"></div>
+              <div class="crest" hidden><img src="art/rgsg-nanjing.png" width="1974" height="1123" alt=""><span>RGS Guildford Nanjing</span></div>
+            </div>
+            <div class="side back"></div>
+          </div>
+        </div>
+        <div class="caption">
+          <span aria-hidden="true" class="count"><span id="cell">01</span> / 03</span>
+          <button class="repeat" type="button">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1.5 7M4 4v6h6"/></svg>
+            <span data-cn="重演">Replay</span>
+          </button>
+        </div>
+        <div class="hint">
+          <span data-cn="左右拖动，拆开我的标志">Drag to take my mark apart</span>
+          <span hidden data-cn="在字上划一下">Sweep across the type</span>
+          <span hidden data-cn="拖到一半，留意牌背">Drag halfway and watch the back</span>
+        </div>
+      </div>
+      <div class="ruler">
+        <div class="legend">
+          <span data-cn="合拢">Together</span><span hidden data-cn="轻">Gentle</span><span hidden data-cn="纸牌">Card</span>
+        </div>
+        <div class="track">
+          <div class="teeth" aria-hidden="true"></div>
+          <input id="adjust" type="range" min="0" max="100" step="1" value="74" aria-label="Separation" data-label="拆开程度">
+        </div>
+        <div class="legend">
+          <span data-cn="拆开">Apart</span><span hidden data-cn="强">Strong</span><span hidden data-cn="校徽">Crest</span>
+        </div>
+      </div>
+    </div>
+  </main>
+  <footer>
+    <a class="other" href="https://easondai.github.io/lamina/" target="_blank" rel="noopener noreferrer"><img src="art/lamina.svg" width="31" height="31" alt=""><span data-cn="我的另一个网站">Another site I made</span> <strong>Lamina</strong> ↗</a>
+    <a data-local href="works.html"><span data-cn="我做的游戏">My games</span> ↗</a>
+  </footer>
+</body>
+</html>

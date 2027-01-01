@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f2f2ee">
+  <meta name="description" content="我为南京市启元未来学校的 RGSG Studio 设计网站，也参与产品设计和销售。">
+  <title>校园文创 · RGSG Studio — ESD_Episode</title>
+  <link rel="icon" href="art/episode.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="vendor/instrument-sans.css">
+  <link rel="stylesheet" href="paper.css">
+  <link rel="stylesheet" href="rgsg.css">
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script defer src="motion.js"></script>
+  <script defer src="wake.js"></script>
+  <script defer src="surfaces.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="rgsg.js"></script>
+</head>
+<body data-title-cn="校园文创 · RGSG Studio" data-title-en="RGSG Studio">
+  <header>
+    <a data-local class="identity" href="index.html#top"><img src="art/episode.svg" alt="" width="44" height="39"> ESD_Episode</a>
+    <nav>
+      <button id="language" aria-label="Switch to English">EN</button>
+      <a data-local class="return" href="index.html#top"><i aria-hidden="true">←</i><span data-cn="个人主页">Home</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="press" aria-labelledby="press-title">
+      <div class="case-lead">
+        <p class="imprint"><span data-cn="校园文创">Campus collection</span><i></i><span data-cn="南京市启元未来学校">RGS Guildford Nanjing</span></p>
+        <h1 id="press-title">RGSG <em>Studio</em></h1>
+        <p data-cn="这是我们学校的文创商店。我负责网站设计，也和同学一起设计产品、做销售。" class="intro">This is our school shop. I designed the website and worked with classmates on product design and sales.</p>
+        <a class="visit" href="https://rgsgstudio.cn/" target="_blank" rel="noopener noreferrer"><span data-cn="去我们的网站">Visit our shop</span> <i aria-hidden="true">↗</i></a>
+      </div>
+      <figure class="screens">
+        <div class="counter" data-dry>
+          <div class="stamp" aria-hidden="true"><span>RGSG</span><span>Studio</span></div>
+          <div class="sites">
+            <figure class="window wide"><img src="art/rgsg/site.jpg" alt="RGSG Studio 电脑首页" width="1937" height="1191" draggable="false"></figure>
+            <figure class="window small"><img src="art/rgsg/mobile.jpg" alt="RGSG Studio 手机首页" width="780" height="1648" draggable="false"></figure>
+            <figure class="window products"><img src="art/rgsg/catalogue.jpg" alt="RGSG Studio 商品目录" width="1937" height="1191" draggable="false"></figure>
+          </div>
+          <span class="url">rgsgstudio.cn</span>
+        </div>
+        <figcaption>
+          <div class="choices" role="group" aria-label="Page views" data-label="网站画面">
+            <button type="button" aria-pressed="true"><span data-cn="首页">Home page</span></button>
+            <button type="button" aria-pressed="false"><span data-cn="手机版">Mobile</span></button>
+            <button type="button" aria-pressed="false"><span data-cn="商品目录">Catalogue</span></button>
+            <i></i>
+          </div>
+          <a href="#collection"><span data-cn="看产品">See the objects</span> <b>↓</b></a>
+        </figcaption>
+      </figure>
+    </section>
+    <section id="collection" aria-labelledby="objects-title">
+      <div class="collection-title">
+        <h2 id="objects-title"><span data-cn="从校徽到小橘">From crest to cat</span></h2>
+        <p data-cn="从团队的作品里，挑三件给你看看。">Three objects from our school collection.</p>
+      </div>
+      <div class="display">
+        <div class="prints" aria-label="Drag to browse the objects" data-label="左右拖动，翻看三件文创" tabindex="0" role="group">
+          <figure class="print collection"><img draggable="false" src="art/rgsg/collection.jpg" loading="lazy" alt="House magnets" width="2276" height="1280">
+            <figcaption><b>01</b> <span data-cn="书院徽章冰箱贴">House magnets</span> <i>RGSG Studio</i></figcaption>
+          </figure>
+          <figure class="print card"><img draggable="false" src="art/rgsg/card.jpg" loading="lazy" alt="School card holder" width="1280" height="1707">
+            <figcaption><b>02</b> <span data-cn="校园卡包">School card holder</span> <i>RGSG Studio</i></figcaption>
+          </figure>
+          <figure class="print notes"><img draggable="false" src="art/rgsg/notes.jpg" loading="lazy" alt="Xiaoju sticky notes" width="1728" height="2304">
+            <figcaption><b>03</b> <span data-cn="小橘便利贴">Xiaoju sticky notes</span> <i><span data-cn="插画 · Tully">Art by Tully</span></i></figcaption>
+          </figure>
+        </div>
+        <div class="inventory">
+          <div class="entries">
+            <article>
+              <h3><button type="button" aria-expanded="true" aria-controls="about-collection"><small>01</small><span data-cn="书院徽章冰箱贴">House magnets</span><i aria-hidden="true"></i></button></h3>
+              <div id="about-collection"><p data-cn="从校徽到四个书院，每一枚都有自己的配色。五枚并排放进盒子里，就成了完整的一套。">The school crest and four house emblems each have their own colours. Together they make up the five-piece boxed set.</p></div>
+            </article>
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="about-card"><small>02</small><span data-cn="校园卡包">School card holder</span><i aria-hidden="true"></i></button></h3>
+              <div id="about-card" hidden><p data-cn="卡包上的皇冠和都铎玫瑰是压出来的。黑色皮面上，光线一转，图案就浮现出来。">The crown and Tudor rose are pressed into black leather. A change of light picks out the edges of the crest.</p></div>
+            </article>
+            <article>
+              <h3><button type="button" aria-expanded="false" aria-controls="about-notes"><small>03</small><span data-cn="小橘便利贴">Xiaoju sticky notes</span><i aria-hidden="true"></i></button></h3>
+              <div id="about-notes" hidden><p data-cn="小橘是学校里的猫。Tully 同学把它在窗边打盹、钻进纸箱的样子画成了一套便利贴。">Xiaoju lives on our campus. Tully drew the cat napping at a window and tucked into a box for this set of sticky notes.</p></div>
+            </article>
+          </div>
+          <nav class="arrows" aria-label="Browse photographs" data-label="切换照片">
+            <button type="button" aria-label="Previous item" data-label="上一件">←</button>
+            <button type="button" aria-label="Next item" data-label="下一件">→</button>
+            <span aria-live="polite">01 / 03</span>
+          </nav>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a data-local href="making.html"><span data-cn="拆开这个网站">Inside this site</span> ↗</a>
+    <a data-local href="index.html#math"><span data-cn="数学与竞赛">Mathematics</span> ↗</a>
+  </footer>
+</body>
+</html>
