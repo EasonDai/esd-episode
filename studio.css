@@ -13,7 +13,7 @@
   --radius: clamp(14px, 1.65vw, 32px);
   --tap: clamp(45px, 3.5vw, 64px);
   --ease: cubic-bezier(.2,.8,.17,1);
-  font: 480 clamp(14px,1.07vw,20px)/1.25 "DM Sans","PingFang SC","Microsoft YaHei",sans-serif;
+  font: 480 clamp(14px,1.07vw,20px)/1.25 "DM Sans",var(--episode-cn);
   background: var(--paper);
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
@@ -128,8 +128,11 @@ header {
 .cover, #toys, #rings {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block;
 }
-.playground .cover { object-position: center; transition:filter .5s var(--ease) }
-#toys { touch-action: pan-y pinch-zoom; cursor: pointer; opacity: 0; transition: opacity .28s }
+.playground .cover { object-fit:contain; object-position:75.5% 50%; transition:filter .5s var(--ease) }
+@media (orientation:portrait) {
+  .playground .cover { object-position:50% 65% }
+}
+#toys { touch-action: pan-y pinch-zoom; cursor: pointer; opacity: 0 }
 #toys.ready, #rings.ready { opacity: 1 }
 #toys:focus-visible { outline-offset: -5px }
 .controls {

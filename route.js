@@ -252,7 +252,19 @@
     yaw=44+clamp((b.top+b.height/2-innerHeight*.5)/innerHeight,-.56,.64)*48;
     wake();
   }
-  const near=new IntersectionObserver(([e])=>{if(e.isIntersecting){near.disconnect();load()}},{rootMargin:'38% 0px'});
+  const boot=window.EpisodeEntry;
+  const near=new IntersectionObserver(([e])=>{if(e.isIntersecting){near.disconnect();load()}},
+    {rootMargin:boot?'115% 0px':'38% 0px'});
+  // Allow a slow network to finish while the cover is already playable.
+  // Preparation never starts the timed run until the field enters view.
+  if(boot?.model&&!still()){
+    boot.model.then(bytes=>{
+      if(!bytes||disposed||document.hidden||still())return;
+      const prime=()=>{if(!disposed&&!document.hidden&&!still())load()};
+      if(window.requestIdleCallback)requestIdleCallback(prime,{timeout:1800});
+      else setTimeout(prime,600);
+    });
+  }
   const watch=new IntersectionObserver(([e])=>{
     visible=e.isIntersecting;last=0;
     inView=visible&&e.intersectionRatio>=.52;

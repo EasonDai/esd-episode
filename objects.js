@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const outline={outside:253/311,inside:191/311,slash:31.4/311,cap:251.5/311,depth:.177,bevel:.044};
-  function rotorGeometry(){
+  function rotorGeometry(arcSteps=55,rounds=5){
     const {outside,inside,slash,cap,depth,bevel}=outline;
     const {PI,asin,cos,sin,SQRT2}=Math;
     function shape(inset){
@@ -11,8 +11,8 @@
       const half=PI*.25;
       const arc=(angle,R)=>{
         const lift=asin(l/R),out=[];
-        for(let i=0;i<=55;i++){
-          const a=angle+lift+(PI-2*lift)*i/55;
+        for(let i=0;i<=arcSteps;i++){
+          const a=angle+lift+(PI-2*lift)*i/arcSteps;
           out.push(new THREE.Vector2(R*cos(a),R*sin(a)));
         }
         return out;
@@ -38,8 +38,8 @@
     }
     const sections=[];
     // Front bevel, straight walls and a mirrored back bevel.
-    for(let i=0;i<=5;i++){
-      const phi=i/5*PI*.5;
+    for(let i=0;i<=rounds;i++){
+      const phi=i/rounds*PI*.5;
       sections.push([bevel*(1-cos(phi)),depth-bevel+bevel*sin(phi)]);
     }
     sections.unshift(...sections.map(([b,z])=>[b,-z]).reverse());

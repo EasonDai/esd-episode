@@ -1,0 +1,6 @@
+/* Locally served variable subsets. Only the Latin font owns Western
+   punctuation and numerals. See the adjacent OFL notices. */
+@font-face{font-family:Outfit;font-style:normal;font-weight:100 900;font-display:swap;src:url("outfit.woff2") format("woff2")}
+@font-face{font-family:"Noto Sans SC";font-style:normal;font-weight:100 900;font-display:swap;src:url("noto-sans-sc.woff2") format("woff2");unicode-range:U+2018-201D,U+3000-303F,U+3400-9FFF,U+FF01-FF60}
+@font-face{font-family:"Noto Serif SC";font-style:normal;font-weight:200 900;font-display:swap;src:url("noto-serif-sc.woff2") format("woff2");unicode-range:U+3000-303F,U+3400-9FFF,U+FF01-FF60}
+:root{--episode-name:Outfit,"Instrument Sans","DM Sans",sans-serif;--episode-cn:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;--episode-song:"Noto Serif SC","Songti SC",STSong,"Noto Serif CJK SC",serif}

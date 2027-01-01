@@ -150,7 +150,7 @@
       const width=canvas.clientWidth,height=canvas.clientHeight;
       if(!width||!height||width===w&&height===h)return;
       w=width;h=height;
-      const ratio=Math.min(2,devicePixelRatio,Math.sqrt((mobile?1060000:1960000)/(w*h)));
+      const ratio=Math.min(mobile?1.58:2,devicePixelRatio,Math.sqrt((mobile?859000:1960000)/(w*h)));
       renderer.setSize(Math.round(w*ratio),Math.round(h*ratio),false);
     }
     const {mix,smooth}=ScrollMotion;

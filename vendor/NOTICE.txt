@@ -19,6 +19,10 @@ Three.js — see vendor/three.LICENSE.txt
 Rapier — see vendor/rapier.LICENSE.txt
 DM Sans — see vendor/dm-sans.LICENSE.txt
 Instrument Sans — see vendor/OFL.txt
+Outfit — see vendor/outfit.LICENSE.txt
+Noto Sans SC — see vendor/noto-sans-sc.LICENSE.txt
+Noto Serif SC — see vendor/noto-serif-sc.LICENSE.txt
+These variable web subsets are from the respective google/fonts OFL families.
 OGL 1.0.11, Nathan Gordon, Unlicense
 https://github.com/oframe/ogl • https://unlicense.org/
 

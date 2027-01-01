@@ -15,7 +15,7 @@
 #found{rotate:-7deg}
 #found .playing-card{transition:transform .58s var(--ease)}
 #found:hover .playing-card{transform:perspective(870px) rotateY(-11deg) rotateX(12deg) rotate(6deg) translateY(-2%)}
-#magic-title:lang(zh-CN){font-family:"Songti SC",STSong,"Noto Serif CJK SC",serif;font-weight:680;letter-spacing:-.078em}
+#magic-title:lang(zh-CN){font-family:var(--episode-song);font-weight:660;letter-spacing:-.042em}
 #magic{background:#003f36}
 #magic:before{background:radial-gradient(ellipse at 68% 44%,#186753,transparent 61%),linear-gradient(12deg,#001713a1,transparent 82%)}
 .card-ranks{display:flex;align-items:center;gap:.93em;font:550 clamp(15px,1.54vw,32px)/1.32 var(--reading);letter-spacing:-.015em;color:#fff9e9}

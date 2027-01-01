@@ -132,8 +132,9 @@
     const scene = new THREE.Scene();
     const target = new THREE.Vector3();
     const uniforms = { travel: {value: 0}, time: {value: 0}, speed: {value: 0} };
+    const mobile=!!window.EpisodeEntry;
     const tunnel = new THREE.Mesh(
-      new THREE.PlaneGeometry(1, 1, 128, 36 * 32),
+      new THREE.PlaneGeometry(1, 1, mobile?80:128, 36 * (mobile?24:32)),
       new THREE.ShaderMaterial({uniforms, vertexShader, fragmentShader, side: THREE.DoubleSide})
     );
     tunnel.frustumCulled = false;
@@ -149,10 +150,12 @@
     const coral = new THREE.Color('#ff4a16');
     const silver = new THREE.Color('#ebeeff');
 
+    let lastWidth=0,lastHeight=0;
     function resize(width, height) {
-      if (!width || !height) return;
+      if (!width || !height || width===lastWidth&&height===lastHeight) return;
+      lastWidth=width;lastHeight=height;
       camera.aspect = width / height;
-      const dpr = Math.min(devicePixelRatio, 1.65, Math.sqrt(1950000 / (width * height)));
+      const dpr = Math.min(devicePixelRatio, mobile?1.34:1.65, Math.sqrt((mobile?850000:1950000) / (width * height)));
       renderer.setSize(Math.round(width * dpr), Math.round(height * dpr),false);
       camera.updateProjectionMatrix();
     }

@@ -1,6 +1,7 @@
 (() => {
   'use strict';
   const {clamp, mix, smooth} = ScrollMotion;
+  const mobile=!!window.EpisodeEntry;
 
   function surface(canvas) {
     const context = canvas.getContext('webgl2', {alpha: true, antialias: true});
@@ -10,7 +11,7 @@
     return renderer;
   }
   function resolution(renderer, w, h) {
-    const ratio = Math.min(devicePixelRatio, 2, Math.sqrt(2180000 / (w * h)));
+    const ratio = Math.min(devicePixelRatio, mobile?1.5:2, Math.sqrt((mobile?820000:2180000) / (w * h)));
     renderer.setSize(Math.round(w * ratio), Math.round(h * ratio), false);
   }
 
@@ -21,7 +22,7 @@
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(0,1,1,0,.1,4000);
     camera.position.z = 1800;
-    const segments = 520;
+    const segments = mobile?320:520;
     const radial = 28;
     const material = new THREE.ShaderMaterial({
       uniforms: {tint:{value:new THREE.Color('#ff521c')}, lamp:{value:0}},
@@ -58,9 +59,10 @@
     const end = new THREE.Mesh(new THREE.SphereGeometry(1,32,24), material);
     const body = new THREE.Mesh(new THREE.BufferGeometry(), material);
     scene.add(body,end);
-    let path;
+    let path,lastW,lastH;
     function resize(w,h) {
-      if (!w || !h) return;
+      if (!w || !h || w===lastW&&h===lastH) return;
+      lastW=w;lastH=h;
       resolution(renderer,w,h);
       camera.right = w;
       camera.top = h;

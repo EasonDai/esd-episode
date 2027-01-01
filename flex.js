@@ -6,7 +6,24 @@
   const mix=(a,b,u)=>a+(b-a)*u;
   const diff=(a,b)=>((b-a+540)%360)-180;
   const entry=new URL('art/flex.js',document.currentScript.src);
+  const mobile=!!window.EpisodeEntry;
+  const compact=mobile&&/^https?:$/.test(entry.protocol);
+  async function read(bytes){
+    const unpacked=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const buffer=await new Response(unpacked).arrayBuffer();
+    const length=new DataView(buffer).getUint32(0,true),base=length+4;
+    const manifest=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,length)));
+    return {buffer,base,manifest};
+  }
   async function unpack(){
+    if(compact){
+      try{
+        const request=window.EpisodeEntry.takeModel?.()||fetch(new URL('flex-mobile.bin',entry))
+          .then(response=>response.ok?response.arrayBuffer():null);
+        const data=await request;
+        if(data)return await read(data);
+      }catch{/* The original assembly remains a compatible fallback. */}
+    }
     // A script wrapper also works when the reader opens index.html from Finder.
     const tag=document.createElement('script');
     tag.src=entry.href;
@@ -16,24 +33,20 @@
     const encoded=window.episodeMesh;
     delete window.episodeMesh;
     const bytes=Uint8Array.fromBase64?Uint8Array.fromBase64(encoded):Uint8Array.from(atob(encoded),c=>c.charCodeAt(0));
-    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    const buffer=await new Response(stream).arrayBuffer();
-    const length=new DataView(buffer).getUint32(0,true),base=length+4;
-    const manifest=JSON.parse(new TextDecoder().decode(new Uint8Array(buffer,4,length)));
-    return {buffer,base,manifest};
+    return read(bytes);
   }
   async function build(T,track){
     const {buffer,base,manifest:m}=await unpack();
     const items=Object.entries;
     const textures={},materials={},library={};
     await Promise.all(items(m.textures).map(async ([name,[offset,length]])=>{
-      const uri=URL.createObjectURL(new Blob([new Uint8Array(buffer,base+offset,length)],{type:'image/png'}));
+      const uri=URL.createObjectURL(new Blob([new Uint8Array(buffer,base+offset,length)],{type:m.textureType||'image/png'}));
       try{
         const image=new Image();image.src=uri;await image.decode();
         const map=textures[name]=new T.Texture(image);
         map.colorSpace=T.SRGBColorSpace;
         map.wrapS=map.wrapT=T.RepeatWrapping;
-        map.anisotropy=4;map.needsUpdate=true;
+        map.anisotropy=mobile?2:4;map.needsUpdate=true;
       }finally{URL.revokeObjectURL(uri)}
     }));
     for(const [name,[map,[r,g,b,a]]]of items(m.materials)){
@@ -44,7 +57,13 @@
       material.name=name;
       material.forceSinglePass=true;
     }
+    let slice=performance.now();
     for(const [name,[n,count,pos,nor,ind,lo,s]] of items(m.geometry)){
+      if(mobile&&performance.now()-slice>5.5){
+        if(window.scheduler?.yield)await window.scheduler.yield();
+        else await new Promise(resolve=>setTimeout(resolve,0));
+        slice=performance.now();
+      }
       const geo=library[name]=new T.BufferGeometry();
       const q=new Uint16Array(buffer,base+pos,5*n),p=new Float32Array(n*3),uv=new Float32Array(n*2);
       const normal=nor===null?null:new Int8Array(buffer,base+nor,n*3);
@@ -128,6 +147,43 @@
     const timeline=window.episodeRun.setup(T,m,nodes,map,setPose);
     return {field,robot,setPose,timeline,parts:m.instances.length};
   }
+  // The authoring hierarchy still owns all movement. Repeated opaque
+  // meshes (wheels, pins, cups) share a GPU draw on smaller devices.
+  function batch(T,root){
+    const repeated=new Map(),groups=[];
+    root.traverse(o=>{
+      if(!o.isMesh||o.material.transparent)return;
+      const key=o.geometry.id+'|'+o.material.id+'|'+o.castShadow;
+      if(!repeated.has(key))repeated.set(key,[]);
+      repeated.get(key).push(o);
+    });
+    for(const sources of repeated.values()){
+      if(sources.length<2)continue;
+      const first=sources[0];
+      const group=new T.InstancedMesh(first.geometry,first.material,sources.length);
+      group.frustumCulled=false;
+      group.castShadow=first.castShadow;
+      group.receiveShadow=first.receiveShadow;
+      group.instanceMatrix.setUsage(T.DynamicDrawUsage);
+      for(const mesh of sources)mesh.visible=false;
+      root.add(group);groups.push({group,sources});
+    }
+    const inverse=new T.Matrix4(),relative=new T.Matrix4();
+    return ()=>{
+      if(!root.visible||!groups.length)return;
+      root.updateMatrixWorld(true);inverse.copy(root.matrixWorld).invert();
+      for(const {group,sources} of groups){
+        let i=0;
+        for(const source of sources){
+          let owner=source.parent;
+          while(owner!==root&&owner.visible)owner=owner.parent;
+          if(owner!==root)continue;
+          group.setMatrixAt(i++,relative.multiplyMatrices(inverse,source.matrixWorld));
+        }
+        group.count=i;group.visible=i>0;group.instanceMatrix.needsUpdate=true;
+      }
+    };
+  }
   function pathLayer(T,track){
     // Two triangles per nonzero segment. Keep the width independent of GL
     // line-width limits, and truncate only the current segment in the shader.
@@ -167,6 +223,7 @@
     // frames. Keep the last pose available when the camera or clock stops.
     if(!T||!window.DecompressionStream||!canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'}))return null;
     const {field,robot,setPose,timeline,parts}=await build(T,track);
+    const sync=mobile?[batch(T,field),batch(T,robot)]:[];
     const scene=new T.Scene(),camera=new T.PerspectiveCamera(32,1,.02,24);
     camera.up.set(0,0,1);
     const renderer=new T.WebGLRenderer({canvas,alpha:true,antialias:true,preserveDrawingBuffer:true});
@@ -177,7 +234,7 @@
     hemi.position.set(0,0,3);
     const key=new T.DirectionalLight(0xfff7ec,2.06);
     key.castShadow=true;
-    key.shadow.mapSize.set(1024,1024);
+    key.shadow.mapSize.setScalar(mobile?512:1024);
     Object.assign(key.shadow.camera,{left:-.58,right:.58,top:.58,bottom:-.58,near:.4,far:5});
     key.shadow.normalBias=.0018;key.shadow.bias=-.00014;
     const rim=new T.DirectionalLight(0xb8dcff,2.46);
@@ -214,7 +271,7 @@
     let W=0,H=0;
     function size(){
       const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h||w===W&&h===H)return;
-      W=w;H=h;renderer.setPixelRatio(Math.min(devicePixelRatio||1,2.25,Math.sqrt(2230000/(w*h))));
+      W=w;H=h;renderer.setPixelRatio(Math.min(devicePixelRatio||1,mobile?1.65:2.25,Math.sqrt((mobile?850000:2230000)/(w*h))));
       renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();
     }
     function draw({mode,angle,pitch,zoom,sample,lift,grip,time,emptyField=false}){
@@ -266,15 +323,20 @@
       origin.set(Math.sin(a)*Math.cos(b),Math.cos(a)*Math.cos(b),Math.sin(b));
       camera.position.copy(focus).addScaledVector(origin,distance);
       camera.lookAt(focus);camera.updateMatrixWorld();
+      for(const update of sync)update();
       renderer.render(scene,camera);
     }
     function dispose(){
       const assets=new Set();
       scene.traverse(o=>{
+        if(o.isInstancedMesh)assets.add(o);
         if(o.geometry)assets.add(o.geometry);
         if(o.material){assets.add(o.material);if(o.material.map)assets.add(o.material.map)}
       });
       assets.forEach(a=>a.dispose());key.shadow.dispose();renderer.dispose();
+    }
+    if(mobile&&renderer.compileAsync){
+      try{await renderer.compileAsync(scene,camera)}catch{/* Draw can still compile individual materials. */}
     }
     return {draw,dispose,parts};
   };

@@ -92,3 +92,13 @@
 @media(max-width:355px){.make-sticker .arrow{display:none}.your-name{width:45vw}}
 html.paused #imprint *{transition:none!important}
 
+
+.cover-actions{gap:clamp(16px,6vw,36px);width:max-content;max-width:100%}
+#tilt{display:inline-flex;align-items:center;justify-content:center;gap:.47em;min-height:46px;pointer-events:auto;font:540 clamp(14px,3.82vw,17px)/1.25 var(--reading);white-space:nowrap;letter-spacing:-.021em}
+#tilt svg{width:1.72em;overflow:visible;transition:transform .45s var(--ease)}
+#tilt[aria-pressed=true] svg{color:var(--color);transform:rotate(-26deg)}
+#tilt:active svg{transform:scale(.91) rotate(-10deg)}
+@media(max-width:350px),(orientation:landscape) and (max-height:540px){
+  .cover-actions{gap:14px}
+  #tilt,.cover-actions .shape-open{font-size:13px}
+}

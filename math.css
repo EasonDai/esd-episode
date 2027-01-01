@@ -14,7 +14,7 @@
 .math-key{display:flex;align-items:center;gap:1em;font:570 clamp(14px,1.25vw,34px)/1.32 var(--reading);letter-spacing:-.03em;margin:0}
 .math-key i,.math-figure>i{width:3.1em;height:1px;background:currentColor;display:inline-block;opacity:.6}
 #math-title{margin:.25em 0 .24em -.045em;font:600 min(8.75vw,17svh)/1 var(--reading);letter-spacing:-.07em;white-space:nowrap}
-#math-title:lang(zh-CN){font-size:min(10.35vw,18svh);font-weight:645;margin:.315em 0 .28em -.056em}
+#math-title:lang(zh-CN){font-size:min(10.35vw,18svh);font-weight:625;letter-spacing:-.052em;margin:.315em 0 .28em -.056em}
 #math-title b{display:block;font:italic 1.035em/.91 Baskerville,"Times New Roman",serif;letter-spacing:-.067em}
 #math-title b:empty{display:none}
 .equations{font:400 clamp(21px,min(2.1vw,4svh),49px)/1.13 Baskerville,"Times New Roman",serif;letter-spacing:-.025em;color:#565450}

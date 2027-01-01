@@ -23,7 +23,7 @@
 .replay:not([data-scene=robot]) .still-model{background-image:url("art/arena-start.webp")}
 .replay[data-engine=still]:not([data-scene=robot]) .still-model{background-image:url("art/arena-poster.webp")}
 .replay[data-engine=still]:not([data-scene=robot]) #still-route{display:block}
-.replay[data-engine=live] .still-model{opacity:0;visibility:hidden}
+.replay[data-engine=live] .still-model{opacity:0;visibility:hidden;background-image:none}
 .replay[data-engine=live] #trace-map{opacity:1}
 .replay:not([data-engine=live]) #trace-map{pointer-events:none}
 .replay:not([data-engine=live]) .view-tools,.replay[data-engine=still] button[data-view=follow]{display:none}

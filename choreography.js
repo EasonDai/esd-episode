@@ -6,6 +6,7 @@
     const gsap=window.gsap, ST=window.ScrollTrigger;
     if(!gsap || !ST)return null;
     gsap.registerPlugin(ST);
+    if(window.EpisodeEntry)ST.config({ignoreMobileResize:true});
     const $=s=>document.querySelector(s);
     const all=(s,parent=document)=>[...parent.querySelectorAll(s)];
     const root=document.documentElement;

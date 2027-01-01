@@ -1,5 +1,5 @@
 @font-face{font-family:"DM Sans";src:url("vendor/dm-sans.woff2") format("woff2");font-weight:100 1000;font-display:swap}
-:root{--ink:#171817;--paper:#f2f2ee;--accent:#f14d1b;--edge:clamp(20px,4.18vw,98px);--type:"Instrument Sans","DM Sans","PingFang SC","Microsoft YaHei",sans-serif;--mark:Futura,"Futura PT","Century Gothic",var(--type);--ease:cubic-bezier(.2,.8,.17,1);font:500 clamp(15px,1.16vw,25px)/1.36 var(--type);background:var(--paper);color:var(--ink);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
+:root{--ink:#171817;--paper:#f2f2ee;--accent:#f14d1b;--edge:clamp(20px,4.18vw,98px);--type:"Instrument Sans","DM Sans",var(--episode-cn);--mark:var(--episode-name);--ease:cubic-bezier(.2,.8,.17,1);font:500 clamp(15px,1.16vw,25px)/1.36 var(--type);background:var(--paper);color:var(--ink);font-optical-sizing:auto;-webkit-font-smoothing:antialiased}
 *{box-sizing:border-box}
 :lang(zh-CN){font-feature-settings:"palt"}
 body,h1,h2,h3,p,figure,dl,dd{margin:0}

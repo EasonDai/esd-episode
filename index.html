@@ -7,18 +7,49 @@
   <meta name="description" content="EasonDai 的个人杂志。回放 VEX V5 满分路线，玩我做的四款游戏，再试试只用行号猜牌的数学魔术。">
   <title>ESD_Episode — EasonDai 的个人杂志</title>
   <link rel="icon" href="art/episode.svg" type="image/svg+xml">
+  <link rel="preload" href="vendor/three.js" as="script" media="(pointer:coarse)">
+  <link rel="preload" href="vendor/rapier.js" as="script" media="(pointer:coarse)">
+  <script>
+    // Only the first visit to the cover uses the opening sheet. Deep links,
+    // in-page navigation, the back button and reduced-motion stay direct.
+    (()=>{
+      if(!matchMedia('(pointer:coarse)').matches&&Math.min(innerWidth,innerHeight)>=540)return;
+      const root=document.documentElement,net=navigator.connection;
+      const cover=!location.hash||location.hash==='#top';
+      const save=!!net?.saveData||/2g$/.test(net?.effectiveType||'');
+      const boot=window.EpisodeEntry={cover,save};
+      if(!cover||save||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+      try{if(sessionStorage.getItem('episode.cover.v2'))return}catch{}
+      root.classList.add('unpacking');
+      boot.guard=setTimeout(()=>{root.classList.remove('unpacking');boot.skip?.();boot.unbind?.()},6500);
+      const leave=e=>{
+        if(e.type==='scroll'&&scrollY<6)return;
+        if(e.type==='click'&&!e.target.closest('#early'))return;
+        if(e.type==='keydown'&&!['Tab','Escape','Enter',' '].includes(e.key))return;
+        clearTimeout(boot.guard);root.classList.remove('unpacking');
+        if(e.type==='click')try{sessionStorage.setItem('episode.cover.v2','1')}catch{}
+        boot.skip?.();boot.unbind();
+      };
+      const names=['click','scroll','keydown','pagehide'];
+      boot.unbind=()=>names.forEach(n=>removeEventListener(n,leave));
+      names.forEach(n=>addEventListener(n,leave,{passive:true}));
+    })();
+  </script>
+  <script defer src="arrival.js"></script>
+  <link rel="preload" href="vendor/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/type.css">
   <link rel="stylesheet" href="vendor/instrument-sans.css">
-  <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="studio.css?v=2">
   <link rel="stylesheet" href="lab.css">
   <link rel="stylesheet" href="art/covers.css">
-  <link rel="stylesheet" href="episode.css">
+  <link rel="stylesheet" href="episode.css?v=2">
   <link rel="stylesheet" href="features.css">
-  <link rel="stylesheet" href="deck.css">
-  <link rel="stylesheet" href="viewer.css">
-  <link rel="stylesheet" href="issues.css">
-  <link rel="stylesheet" href="imprint.css">
+  <link rel="stylesheet" href="deck.css?v=2">
+  <link rel="stylesheet" href="viewer.css?v=2">
+  <link rel="stylesheet" href="issues.css?v=2">
+  <link rel="stylesheet" href="imprint.css?v=2">
   <link rel="stylesheet" href="binding.css">
-  <link rel="stylesheet" href="math.css">
+  <link rel="stylesheet" href="math.css?v=2">
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script defer src="vendor/Flip.min.js"></script>
@@ -27,31 +58,40 @@
   <script defer src="vendor/ScrambleTextPlugin.min.js"></script>
   <script defer src="vendor/three.js"></script>
   <script defer src="vendor/rapier.js"></script>
-  <script defer src="objects.js"></script>
+  <script defer src="objects.js?v=2"></script>
   <script defer src="motion.js"></script>
-  <script defer src="wake.js"></script>
+  <script defer src="wake.js?v=2"></script>
   <script defer src="surfaces.js"></script>
-  <script defer src="playground.js"></script>
-  <script defer src="fold.js"></script>
-  <script defer src="flight.js"></script>
-  <script defer src="choreography.js"></script>
-  <script defer src="finish.js"></script>
-  <script defer src="studio.js"></script>
-  <script defer src="art/nave.js"></script>
-  <script defer src="art/covers.js"></script>
+  <script defer src="playground.js?v=2"></script>
+  <script defer src="fold.js?v=2"></script>
+  <script defer src="flight.js?v=2"></script>
+  <script defer src="choreography.js?v=2"></script>
+  <script defer src="finish.js?v=2"></script>
+  <script defer src="studio.js?v=2"></script>
+  <script defer src="art/nave.js?v=2"></script>
+  <script defer src="art/covers.js?v=2"></script>
   <script defer src="dealer.js"></script>
   <script defer src="trick.js"></script>
   <script defer src="episode.js"></script>
   <script defer src="art/route.js"></script>
   <script defer src="art/drives.js"></script>
   <script defer src="field.js"></script>
-  <script defer src="flex.js"></script>
-  <script defer src="route.js"></script>
-  <script defer src="curves.js"></script>
+  <script defer src="flex.js?v=2"></script>
+  <script defer src="route.js?v=2"></script>
+  <script defer src="curves.js?v=2"></script>
   <script defer src="math.js"></script>
   <script defer src="binding.js"></script>
 </head>
 <body>
+  <div id="first-print">
+    <div aria-hidden="true" class="leaf"><i class="empty-set"></i></div>
+    <div aria-hidden="true" class="leaf"><i class="empty-set"></i></div>
+    <div class="load-byline">ESD_Episode</div>
+    <div class="load-foot">
+      <button type="button" id="early"><span lang="zh-CN">直接进入</span><span lang="en">Skip intro</span> ↘</button>
+      <output id="loaded" aria-live="off">0%</output>
+    </div>
+  </div>
   <a class="skip" href="#studio" data-cn="跳至个人介绍">Skip to my introduction</a>
   <main id="top">
     <section class="opening" aria-label="ESD_Episode">
@@ -79,14 +119,21 @@
           <button class="shape-open" aria-haspopup="dialog" aria-controls="imprint" data-sculpt>
             <i aria-hidden="true" class="empty-set"></i><span data-cn="捏个标志">Shape a mark</span>
           </button>
+          <button id="tilt" type="button" hidden aria-pressed="false">
+            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true">
+              <circle cx="16" cy="16" r="9.9"/><ellipse cx="16" cy="16" rx="15.8" ry="5" transform="rotate(-32 16 16)"/>
+              <circle cx="27.6" cy="6.8" r="2.4" fill="currentColor" stroke="none"/>
+            </svg>
+            <span aria-live="polite">重力感应</span>
+          </button>
         </div>
       </div>
       <div class="playground">
         <picture aria-hidden="true">
-          <source media="(max-aspect-ratio: 2/3)" srcset="art/hero-portrait.webp">
-          <source media="(max-aspect-ratio: 999/1000)" srcset="art/hero-medium.webp">
-          <source media="(min-aspect-ratio: 19/10)" srcset="art/hero-wide.webp">
-          <img class="cover" src="art/hero-landscape.webp" alt="" fetchpriority="high">
+          <source media="(max-aspect-ratio: 2/3)" srcset="art/hero-portrait.webp?v=2">
+          <source media="(orientation:portrait)" srcset="art/hero-medium.webp?v=2">
+          <source media="(pointer:coarse), (max-height:539px)" srcset="art/hero-wide.webp?v=2">
+          <img class="cover" src="art/hero-landscape.webp?v=2" alt="" fetchpriority="high">
         </picture>
         <canvas id="toys" role="button" tabindex="0" aria-label="Move the symbols. Click or press Enter to scatter and recolor them." data-label="拨动空集符号，轻点或按回车键让它们散开并换色。"></canvas>
       </div>

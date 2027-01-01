@@ -120,7 +120,7 @@
     function resize(w,h){
       if(!w||!h||w===lastW&&h===lastH)return;
       lastW=w;lastH=h;
-      const d=Math.min(1.8,devicePixelRatio,Math.sqrt(1590000/(w*h)));
+      const d=Math.min(window.EpisodeEntry?1.58:1.8,devicePixelRatio,Math.sqrt((window.EpisodeEntry?880000:1590000)/(w*h)));
       renderer.setSize(Math.round(w*d),Math.round(h*d),false);
       camera.aspect=w/h;
       camera.updateProjectionMatrix();
@@ -134,6 +134,8 @@
         halves.add(new THREE.Mesh(g,m));
       }
     }
+    const idle=window.EpisodeEntry&&window.requestIdleCallback?
+      requestIdleCallback(()=>{if(!halves)split()},{timeout:1300}):0;
     function render(p,t,cut,x,y,color){
       const print=canvas.printPose,gate=canvas.gatePose;
       if(gate||full){
@@ -186,6 +188,7 @@
       renderer.render(halves,camera);
     }
     function dispose(){
+      if(idle)cancelIdleCallback(idle);
       halves?.children.forEach(piece=>{piece.geometry.dispose();piece.material.dispose()});
       geo.dispose();material.dispose();renderer.dispose();
     }

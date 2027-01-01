@@ -107,11 +107,11 @@
       vec2 smear=(wind+normal*.15)*brush*.47*force/screen;
       vec2 shift=(normal*min(steep,1.)+wind*.24)*min(4.,brush*.083)*lens/screen;
       vec4 rgb=vec4(0.);
-      for(int i=0;i<5;i++){
-        float k=(float(i)-2.+noise)*.25;
+      for(int i=0;i<GLASS_SAMPLES;i++){
+        float k=(float(i)+noise)/float(GLASS_SAMPLES-1)-.5;
         vec2 uv=sampleUV+k*smear;
         vec4 mid=texture2D(frame,uv);
-        rgb+=vec4(texture2D(frame,uv+shift).r,mid.g,texture2D(frame,uv-shift).b,mid.a)*.2;
+        rgb+=vec4(texture2D(frame,uv+shift).r,mid.g,texture2D(frame,uv-shift).b,mid.a)/float(GLASS_SAMPLES);
       }
       float luma=dot(rgb.rgb,vec3(.23,.67,.1));
       float edge=smoothstep(.019,.2,steep)*smoothstep(.012,.078,energy);
@@ -161,6 +161,7 @@
 
   function createWake(canvas,paint){
     if (!window.THREE || !paint) return null;
+    const mobile=matchMedia('(pointer:coarse)').matches;
     const context=canvas.getContext('webgl2',{alpha:true,antialias:false,depth:false,stencil:false,premultipliedAlpha:true});
     if (!context || !context.getExtension('EXT_color_buffer_float')) return null;
     const renderer=new THREE.WebGLRenderer({canvas,context,alpha:true,premultipliedAlpha:true});
@@ -181,7 +182,7 @@
       brush:{value:1},power:{value:0},prior:{value:0},paint:{value:0},opacity:{value:1},surfaces:{value:0}
     };
     const material=fragmentShader=>new THREE.ShaderMaterial({
-      uniforms:U,vertexShader,fragmentShader,depthWrite:false,depthTest:false,blending:THREE.NoBlending
+      defines:{GLASS_SAMPLES:mobile?3:5},uniforms:U,vertexShader,fragmentShader,depthWrite:false,depthTest:false,blending:THREE.NoBlending
     });
     const fluid=material(advance),glass=material(composite);
     const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),fluid);
@@ -199,7 +200,7 @@
     }
     function resize(w,h){
       if(!w||!h||(screen.x===w && screen.y===h))return;
-      const ratio=Math.min(1.45,devicePixelRatio,Math.sqrt(1800000/(w*h)));
+      const ratio=Math.min(mobile?1.06:1.45,devicePixelRatio,Math.sqrt((mobile?590000:1800000)/(w*h)));
       const low=Math.min(.46,Math.sqrt(297000/(w*h)));
       backing.width=Math.round(w*ratio);
       backing.height=Math.round(h*ratio);
@@ -235,7 +236,7 @@
       remaining-=dt;
       if(remaining<=0){clear();return false}
       // Keep the field stable when a slower display combines several events.
-      const count=Math.min(8,Math.max(1,Math.ceil(dt*104)));
+      const count=Math.min(mobile?4:8,Math.max(1,Math.ceil(dt*104)));
       U.dt.value=Math.min(1/104,dt/count);
       U.power.value=strength;
       U.prior.value=prior;
@@ -265,6 +266,15 @@
     function dispose(){
       [frame,fluid,glass,quad.geometry,read,write,renderer].forEach(item=>item.dispose());
       backing.width=backing.height=1;
+    }
+    if(mobile&&renderer.compileAsync){
+      // Prime both passes before the first swipe. Neither pass needs a
+      // readback or an offscreen screenshot on an unmoving page.
+      for(const mat of [fluid,glass]){
+        quad.material=mat;
+        renderer.compileAsync(quad,camera).catch(()=>{});
+      }
+      quad.material=fluid;
     }
     return {move,leave,render,resize,dispose,get active(){return remaining>0}};
   }

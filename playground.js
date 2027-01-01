@@ -4,6 +4,38 @@
   const { rotorMaterial, rotorGeometry } = window.laminaObjects;
   const palettes = ['#ff521c', '#2444ff', '#b9ef3a', '#ff4898'];
   const dt = 1 / 60;
+  // Staggered depths leave the tall page open around the wordmark. The
+  // first ring is also the plate that registers with the next spread.
+  // Local X/Y (as a fraction of the stage), Z, scale, Euler angles, finish.
+  const mobileSet=[
+    [ .000, .006, 1.16,1.47,-.24, .35,-.16,0],
+    [-.308, .270,  .23,1.04, .70,-.43, .19,1],
+    [ .163, .345, -.22, .91,-.58,-.15, .39,3],
+    [ .356, .135,  .26, .85, .45, .62,-.42,2],
+    [-.340,-.106,  .53, .90,-.46, .29, .81,2],
+    [ .246,-.262, -.08,1.11, .31,-.60,-.72,1],
+    [-.162,-.355,  .49, .79, .62, .33, .26,0],
+    [-.077, .263, -.98, .55,-.09,1.03,-.07,2],
+    [ .381,-.071,-1.29, .54,-.61, .30, .04,3]
+  ];
+  // Distinct resting positions keep the letterforms legible after a
+  // burst. The asymmetry leaves room for the title and the controls.
+  const wideSet=[
+    [-.039, .021, 1.37,1.31,-.34, .42,-.35,0],
+    [ .195, .282, -.37,1.10,-.58,-.48, .31,1],
+    [-.278, .166,  .32, .96, .13, .84,-.45,2],
+    [ .323, .018,  .37, .88, .68,-.11,-.92,2],
+    [-.074, .327,  .48, .78,-.65, .29, .46,3],
+    [ .196,-.233,  .22,1.03, .33,-.57,-.73,1],
+    [-.282,-.187,  .16,1.03, .37, .58, .33,1],
+    [ .004,-.341, -.20, .77, .77, .44, .65,2],
+    [-.353, .320, -.85, .53, .29,-.74, .61,1],
+    [ .352,-.346,-1.37, .53, .13,-.66, .26,0],
+    [ .191, .105,-1.44, .61,-.41, .92,1.28,3],
+    [-.379,-.018,-1.53, .55,-.26, .34,1.09,3],
+    [ .355, .314,  .13, .49,-.54, .37, .18,2],
+    [-.239,-.357,-1.08, .52, .33, .21,-.47,0]
+  ];
 
   async function playground(canvas) {
     if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return null;
@@ -16,10 +48,18 @@
     const upright=new Quaternion();
     const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 60);
     const transform = new Object3D();
-    const count = 25;
+    const mobile=matchMedia('(pointer:coarse)').matches||Math.min(innerWidth,innerHeight)<540;
+    const layout=mobile?mobileSet:wideSet;
+    const count=layout.length;
+    const lean=new Vector2(),goal=new Vector2();
+    const deltaQ=new Quaternion(),baseQ=new Quaternion();
+    const baseAxis=new Vector3(1,0,0);
+    let spanX=7.3,spanY=7.7,worldWidth=0,worldHeight=0;
+    let ratioLimit=1.52,frames=0,budget=0,slow=0,fast=0;
+    const cover=canvas.closest('.opening');
     const material = rotorMaterial(count);
-    const geometry = rotorGeometry();
-    const finishes = [0,1,2,0,3,1,2,0,1,3,0,1,2,2,1,0,3,1,2,0,1,3,2,0,1,3,0,2,0,3,2];
+    const geometry=mobile?rotorGeometry(32,3):rotorGeometry();
+    const finishes=layout.map(r=>r[7]);
     geometry.setAttribute('finish', new THREE.InstancedBufferAttribute(new Float32Array(finishes), 1));
     const pieces = new THREE.InstancedMesh(geometry, material, count);
     pieces.frustumCulled = false;
@@ -42,6 +82,7 @@
     let clock = 0;
     let bank = 0;
     let hover = false;
+    let contactUntil=0;
     let trace = 0;
     let burst = 0;
     let still = false;
@@ -51,49 +92,71 @@
       return seed / 4294967296;
     }
 
+    function scaleBuffer(){
+      const limit=mobile?ratioLimit:1.75,capacity=mobile?1040000:2030000;
+      const dpr=Math.min(devicePixelRatio||1,limit,Math.sqrt(capacity/(worldWidth*worldHeight)));
+      const w=Math.round(worldWidth*dpr),h=Math.round(worldHeight*dpr);
+      if(canvas.width!==w||canvas.height!==h)renderer.setSize(w,h,false);
+    }
+    function monitor(seconds){
+      if(!mobile||seconds<=0||seconds>.22||canvas.transfer||document.hidden)return;
+      budget+=seconds;frames++;
+      if(budget<1.3)return;
+      const hz=frames/budget;
+      slow=hz<39?slow+1:0;fast=hz>55?fast+1:0;
+      if((slow>=2&&ratioLimit>1.06)||(fast>=6&&ratioLimit<1.52)){
+        ratioLimit=Math.min(1.52,Math.max(1.06,ratioLimit+(slow?-.23:.115)));
+        scaleBuffer();slow=fast=0;
+      }
+      budget=frames=0;
+    }
     function resize(w, h) {
       if (w <= 0 || h <= 0) return;
       camera.aspect = w / h;
-      portrait = camera.aspect < 1;
-      focusX=portrait?.553:.758;
-      focusY=portrait?.304:.5;
-      height = portrait ? Math.max(15., 7.36/camera.aspect) : Math.max(8.25,14.3/camera.aspect);
+      portrait = camera.aspect <= 1;
+      worldWidth=w;worldHeight=h;
+      if(portrait){
+        const name=cover.querySelector('.lockup'),controls=cover.querySelector('.controls');
+        const top=Math.max(.29,Math.min(.58,(name.offsetTop+name.offsetHeight+4)/h));
+        const bottom=Math.min(.947,(controls.offsetTop-2)/h);
+        const room=Math.max(.25,bottom-top);
+        focusX=.50;focusY=1-(top+bottom)*.5;
+        height=Math.max(7.35/camera.aspect,7.24/room);
+        spanX=Math.min(10.5,height*camera.aspect*.974);
+        spanY=Math.min(9.45,height*room);
+      }else{
+        height=mobile?Math.max(9.55,16.9/camera.aspect):Math.max(8.55,15.5/camera.aspect);
+        spanX=Math.min(9.6,height*camera.aspect*.445);
+        spanY=Math.min(9.1,height*.81);
+        focusX=.755;focusY=.50;
+      }
       camera.setViewOffset(w,h,(.5-focusX)*w,(focusY-.5)*h,w,h);
       width = height * camera.aspect;
       camera.position.z = height / (2 * Math.tan(camera.fov * Math.PI / 360));
       camera.updateProjectionMatrix();
-      const dpr = Math.min(devicePixelRatio, 1.75, Math.sqrt(2030000 / (w * h)));
-      renderer.setSize(Math.round(w * dpr), Math.round(h * dpr), false);
+      scaleBuffer();
     }
 
     resize(canvas.clientWidth, canvas.clientHeight);
     for (let i = 0; i < count; i++) {
-      const scale = (i % 5 === 0 ? .94 : .59) + random() * .54;
+      const home=layout[i],scale=home[3];
       const angle = i * Math.PI * (3 - Math.sqrt(5));
-      const radius = 0.945 * Math.sqrt(i);
-      const x = radius * Math.cos(angle) * .79;
-      const y = radius * Math.sin(angle) * .73;
-      const z = (random() - 0.5) * 3.25;
-      rotation.setFromEuler(new THREE.Euler(random() * 2.9, random() * 3, random() * 6.28));
+      rotation.setFromEuler(new THREE.Euler(home[4],home[5],home[6]));
+      const rest=rotation.clone();
       const body = world.createRigidBody(RAPIER.RigidBodyDesc.dynamic()
-        .setTranslation(x,y,z).setRotation(rotation)
-        .setLinearDamping(1.2).setAngularDamping(0.8).setCanSleep(false));
-      // The physical outline follows the ring and bridge. The counters
-      // remain open to passing tips and the weight stays proportional.
+        .setTranslation(home[0]*spanX,home[1]*spanY,home[2]).setRotation(rotation)
+        .setLinearDamping(mobile?2.96:2.18).setAngularDamping(mobile?2.32:1.48).setCanSleep(false));
+      // A solid rounded proxy prevents either the pointer or another
+      // slash from hooking the opening and carrying a piece off screen.
       const density=.79*scale;
-      for(let k=0;k<11;k++){
-        const a=k*Math.PI*2/11;
-        const bead=RAPIER.ColliderDesc.capsule(.188*scale,.128*scale)
-          .setRotation(rotation.setFromAxisAngle(axis,a))
-          .setTranslation(.713*scale*Math.cos(a),.713*scale*Math.sin(a),0)
-          .setRestitution(.34).setFriction(.28).setMass(density/11);
-        world.createCollider(bead,body);
-      }
+      world.createCollider(RAPIER.ColliderDesc.roundCylinder(.112*scale,.733*scale,.059*scale)
+        .setRotation(rotation.setFromAxisAngle(baseAxis,Math.PI*.5))
+        .setRestitution(.5).setFriction(.19).setMass(density),body);
       const slash=RAPIER.ColliderDesc.capsule(scale*1.046,scale*.127)
         .setRotation(rotation.setFromAxisAngle(axis,-Math.PI/4))
         .setMass(scale*.21).setRestitution(.38).setFriction(.34);
       world.createCollider(slash,body);
-      bodies.push({body, scale, turn: i % 2 === 0 ? 1 : -1, angle});
+      bodies.push({body, scale, home, rest, turn: i % 2 === 0 ? 1 : -1, angle});
     }
     const wand = world.createRigidBody(RAPIER.RigidBodyDesc.kinematicPositionBased());
     const handle = RAPIER.ColliderDesc.capsule(4.3, 0.45)
@@ -106,12 +169,15 @@
       u=u+.5-focusX; v=v+.5-focusY;
       const jump = Math.hypot((mouse.x - u) * width, (mouse.y - v) * height);
       mouse.set(u, v);
-      if (!hover) {
-        point.set((u - 0.5) * width, (v - 0.5) * height, 0);
+      const x=(u-.5)*width,y=(v-.5)*height;
+      if(Math.abs(x)>spanX*.51||Math.abs(y)>spanY*.51){leave();return}
+      if(!wand.isEnabled()){
+        point.set(x,y,0);
         wand.setTranslation(point, true);
         wand.setNextKinematicTranslation(point);
         wand.setEnabled(true);
       } else trace = Math.min(1, trace + Math.min(jump * 0.49, 0.5));
+      contactUntil=clock+.32;
       hover = true;
     }
 
@@ -120,17 +186,29 @@
       wand.setEnabled(false);
     }
 
-    function scatter(u = 0.5, v = 0.5, animate = true, choice) {
+    function scatter(u = 0.5, v = 0.5, animate = true, choice, atPoint=true) {
       palette = choice ?? (palette + 1) % palettes.length;
       accent.set(palettes[palette]);
       if (!animate) material.uniforms.accent.value.copy(accent);
       else {
-        const impulse = 1 - burst;
+        const impulse = mobile?Math.max(.52,1-burst):1-burst;
         burst = 1;
-        const cx = choice!=null ? 0 : (u - focusX) * width;
-        const cy = choice!=null ? 0 : (v - focusY) * height;
-        for (const {body, turn} of bodies) {
+        const cx = !atPoint ? 0 : (u - focusX) * width;
+        const cy = !atPoint ? 0 : (v - focusY) * height;
+        for (const {body, turn,angle} of bodies) {
           const p = body.translation();
+          if(mobile){
+            // Localised to the real contact point, including repeat taps.
+            const reach=Math.hypot(p.x-cx,p.y-cy);
+            const energy=(.23+.77*Math.exp(-reach*reach*.078))*impulse;
+            if(reach>.17)force.set(p.x-cx,p.y-cy,.32*p.z);
+            else force.set(Math.cos(angle+.55),Math.sin(angle+.55),.22);
+            force.setLength(energy*(7.8+random()*2.9)*body.mass());
+            body.applyImpulse(force,true);
+            force.set(.41*turn,random()-.5,turn*.67).multiplyScalar(energy*1.74*body.mass());
+            body.applyTorqueImpulse(force,true);
+            continue;
+          }
           force.set(p.x - cx * 0.6, p.y - cy * 0.6, p.z * 0.6);
           const reach = 1 - MathUtils.smoothstep(Math.hypot(p.x,p.y,p.z), 3.7, 5.6);
           force.setLength((4.6 + 3.2 * random()) * impulse * reach);
@@ -141,43 +219,64 @@
       return palettes[palette];
     }
 
+    function tilt(x,y){
+      goal.set(MathUtils.clamp(x,-1,1),MathUtils.clamp(y,-1,1));
+    }
+    function floatRing(item){
+      const {body,turn,angle,home,rest,scale}=item;
+      const p=body.translation(),t=clock*(mobile?.76:.65)+angle;
+      const weight=1+.22*home[2];
+      const drift=mobile?.135:.216;
+      const x=home[0]*spanX+Math.sin(t)*drift+lean.x*weight;
+      const y=home[1]*spanY+Math.cos(t*1.33)*drift*1.18+lean.y*weight;
+      const z=home[2]+Math.sin(t*.78)*(mobile?.40:.74);
+      const edgeX=spanX*.5-scale*.81,edgeY=spanY*.5-scale*.79;
+      const edge=(n,l,v)=>{
+        const sign=Math.sign(n),past=Math.abs(n)-l;
+        // Brake only outward velocity as a ring meets a soft border.
+        return sign*(Math.max(0,past)*75+Math.max(0,sign*v)*MathUtils.smoothstep(past,-.27,.18)*9.5);
+      };
+      const vel=body.linvel();
+      const spring=mobile?8.2:5.5;
+      force.set(spring*(x-p.x)-edge(p.x,edgeX,vel.x),
+        spring*(y-p.y)-edge(p.y,edgeY,vel.y),spring*.76*(z-p.z));
+      body.applyImpulse(force.multiplyScalar(dt*body.mass()),true);
+      // A spring on the shortest arc lets the mark turn at impact and
+      // recover its legible pose without teleporting or reversing a spin.
+      baseQ.copy(body.rotation()).invert();
+      deltaQ.copy(rest).multiply(baseQ);
+      const sign=deltaQ.w<0?-1:1;
+      force.set(deltaQ.x,deltaQ.y,deltaQ.z).multiplyScalar((mobile?13:8.5)*sign);
+      force.x+=(mobile?.97:1.69)*Math.sin(t)-lean.y*1.45;
+      force.y+=(mobile?1.44:2.18)*Math.cos(t*.82)+lean.x*1.55;
+      force.z+=1.06*Math.cos(t*.62)*turn;
+      body.applyTorqueImpulse(force.multiplyScalar(dt*body.mass()*scale*scale*.22),true);
+      velocity.copy(vel);
+      if(velocity.lengthSq()>100)body.setLinvel(velocity.setLength(10),true);
+      velocity.copy(body.angvel());
+      if(velocity.lengthSq()>87)body.setAngvel(velocity.setLength(9.3),true);
+    }
     function step() {
       clock += dt;
-      if (hover) {
+      // Keep the highlight, but ease the bodies back into the pattern
+      // if the user parks their pointer over the cover.
+      if(hover&&clock>contactUntil&&wand.isEnabled())wand.setEnabled(false);
+      if (hover&&wand.isEnabled()) {
         const pos = wand.translation();
         point.set((mouse.x - 0.5) * width - pos.x, (mouse.y - 0.5) * height - pos.y, 0);
         point.clampLength(0, 0.18);
         wand.setNextKinematicTranslation({x:pos.x + point.x,y:pos.y + point.y,z:0});
       }
-      const long = 1.18;
-      const short = 1.47;
-      for (const {body, turn, angle} of bodies) {
-        const pos = body.translation();
-        const drift = Math.sin(angle * 1.7 + clock * 0.92);
-        const x = -pos.x * short + turn * .94 * pos.z + drift * 1.25 + .19*pos.y;
-        const y = -pos.y * long + turn * pos.z * .79 + 1.35 * Math.cos(clock + angle);
-        const z = -pos.z * 1.08 - (pos.x * 0.52 + pos.y * 0.62) * turn;
-        // Limit the energy of fast swipes and repeated bursts. The spring
-        // at the edge is radial, independent of the counter-rotating flow.
-        const restore = Math.max(0, Math.hypot(pos.x, pos.y, pos.z) - 3.56) * 3.1;
-        force.set(x - pos.x * restore, y - pos.y * restore, z - pos.z * restore);
-        force.clampLength(0, 62).multiplyScalar(dt * body.mass());
-        body.applyImpulse(force,true);
-        force.set(0.117 * drift, 0.148 * turn, 0.084 * Math.cos(angle - clock * 0.3)).multiplyScalar(dt);
-        body.applyTorqueImpulse(force,true);
-        velocity.copy(body.linvel());
-        if (velocity.lengthSq() > 144) body.setLinvel(velocity.setLength(12), true);
-        velocity.copy(body.angvel());
-        if (velocity.lengthSq() > 100) body.setAngvel(velocity.setLength(10), true);
-      }
+      if(mobile)lean.lerp(goal,1-Math.exp(-dt*5.9));
+      for (const item of bodies) floatRing(item);
       world.step();
     }
 
-    for (let i = 0; i < 66; i++) step();
 
-    function render(delta, scroll, active) {
+    function render(delta, scroll, active, elapsed=delta) {
       if (active) {
-        bank = Math.min(bank + delta, dt * 4);
+        monitor(elapsed);
+        bank = Math.min(bank + delta, dt * (mobile?3:4));
         while (bank >= dt) {
           step();
           bank -= dt;
@@ -217,8 +316,8 @@
         uniforms.centers.value[i].set(p.x, p.y, p.z, drawn);
       }
       pieces.instanceMatrix.needsUpdate = true;
-      camera.view.offsetX=(.5-(handoff?MathUtils.lerp(focusX,handoff.x,merge):focusX))*canvas.clientWidth;
-      camera.view.offsetY=((handoff?MathUtils.lerp(focusY,1-handoff.y,merge):focusY)-.5)*canvas.clientHeight;
+      camera.view.offsetX=(.5-(handoff?MathUtils.lerp(focusX,handoff.x,merge):focusX))*worldWidth;
+      camera.view.offsetY=((handoff?MathUtils.lerp(focusY,1-handoff.y,merge):focusY)-.5)*worldHeight;
       camera.zoom = 1 - burst * .047*(1-merge);
       camera.rotation.z = scroll * .15*(1-merge);
       camera.updateProjectionMatrix();
@@ -233,7 +332,7 @@
       renderer.dispose();
     }
 
-    return { move, leave, scatter, render, resize, dispose };
+    return { move, leave, scatter, render, resize, dispose, tilt, mobile };
   }
   window.createPlayground = playground;
 })();

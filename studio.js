@@ -30,7 +30,7 @@
   const sections = all('.reveal').map(el => ({el, lines:all('b',el)}));
   const translations = all('[data-cn]').map(el => [el,el.textContent,el.dataset.cn]);
   const names = all('[data-label]').map(el => [el,el.getAttribute('aria-label'),el.dataset.label]);
-  let chinese = false;
+  let chinese = false,tiltControl;
   let paused = reduced.matches;
   let accent = 0;
   let frameId = 0, previous = 0, seconds = 0;
@@ -78,6 +78,7 @@
       link.href=dest.href;
     }
     motionText();
+    tiltControl?.refresh();
     measure();
     choreography?.refresh();
 
@@ -100,6 +101,7 @@
     paused = value;
     navigation = null;
     root.classList.toggle('paused',paused);
+    tiltControl?.refresh();
     choreography?.resetScroll();
 
     motionText();
@@ -202,6 +204,7 @@
       item.instance?.dispose();
       item.instance = null;
       canvas.classList.remove('ready');
+      if(canvas===toys){tiltControl?.dispose();tiltControl=null}
       onFallback();
       wake();
     };
@@ -213,6 +216,7 @@
         if (version!==item.version) {instance?.dispose();return}
         if (!instance) {item.fallback();return}
         item.instance=instance;
+        if(canvas===toys&&instance.mobile)tiltControl=useGravity(instance);
         item.size();
         lastThread=-1;
         wake();
@@ -222,7 +226,7 @@
     canvas.addEventListener('webglcontextrestored',()=>{item.started=false;item.start()});
     return item;
   }
-  const field = layer('#toys',canvas=>window.createPlayground?.(canvas),()=>root.classList.add('still-hero'));
+  const field = layer('#toys',canvas=>window.createPlayground?.(canvas),()=>{root.classList.add('still-hero');window.EpisodeEntry?.coverReady?.()});
   const tube = layer('#thread',canvas=>window.createThread?.(canvas));
   const tunnel = layer('#rings',canvas=>window.createFlight?.(canvas),()=>{
     root.classList.add('still-flight');
@@ -297,6 +301,13 @@
     return !cover&&!!glass;
   }
   const halo = layer('#wake',canvas=>window.createWake?.(canvas,paintFrame));
+  let warmTimer=0;
+  function primeWave(){
+    if(!window.EpisodeEntry||paused||halo.started||document.hidden)return;
+    warmTimer=setTimeout(()=>{
+      if(!paused&&!document.hidden&&!blocked())halo.start();
+    },430);
+  }
   let latestInput = null;
   function drawInput(event) {
     if (paused || blocked() || !event.isPrimary) return;
@@ -331,6 +342,7 @@
   const observer = new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries){
       if (!isIntersecting) continue;
+      if (target === hero) field.start();
       if (target === manifesto) tube.start();
       if (target === flight) tunnel.start();
       if (target === bench) finish.start();
@@ -338,11 +350,87 @@
     }
   },{rootMargin:'38% 0px'});
   for (const el of [manifesto,bench,flight]) observer.observe(el);
-  field.start();
+  function useGravity(engine) {
+    const button=$('#tilt'),sensor=window.DeviceOrientationEvent;
+    if(!button||!window.isSecureContext||!sensor||!navigator.maxTouchPoints)return;
+    const text=$('span',button);
+    let enabled=false,waiting=false,failed=false,live=false,anchor=null,seen=true;
+    let timer=0,retry=0,disposed=false;
+    function caption(){
+      button.hidden=paused;
+      button.setAttribute('aria-pressed',String(enabled));
+      text.textContent=failed?label('Tap instead','请轻点拨动'):
+        waiting?label('Connecting','正在连接'):
+        enabled?label('Tilt on','感应已开'):label('Tilt to play','重力感应');
+    }
+    function reset(){anchor=null;engine.tilt(0,0)}
+    const radians=Math.PI/180;
+    function orientation(e){
+      if(!live||!Number.isFinite(e.gamma)||!Number.isFinite(e.beta))return;
+      const a=(window.screen.orientation?.angle??window.orientation??0)*radians;
+      const b=e.beta*radians,g=e.gamma*radians;
+      // Project gravity into display coordinates. The first sample is
+      // neutral, including when the phone is held almost vertically.
+      const gx=Math.cos(b)*Math.sin(g),gy=Math.sin(b);
+      const x=gx*Math.cos(a)+gy*Math.sin(a),y=gx*Math.sin(a)-gy*Math.cos(a);
+      if(!anchor||anchor.a!==a){
+        anchor={x,y,b,g,a};clearTimeout(timer);waiting=false;caption();return;
+      }
+      const wrap=d=>Math.atan2(Math.sin(d),Math.cos(d));
+      const localX=wrap(g-anchor.g),localY=wrap(b-anchor.b);
+      const dx=localX*Math.cos(a)+localY*Math.sin(a);
+      const dy=localX*Math.sin(a)-localY*Math.cos(a);
+      const curve=v=>Math.sign(v)*Math.tanh(Math.max(0,Math.abs(v)-.017)*2.38);
+      engine.tilt(curve(.53*(x-anchor.x)+.47*dx),curve(.53*(y-anchor.y)+.47*dy));
+    }
+    function update(){
+      const run=enabled&&seen&&!paused&&!document.hidden&&!blocked()&&!disposed;
+      if(live===run)return;
+      live=run;clearTimeout(timer);reset();
+      if(live){
+        addEventListener('deviceorientation',orientation,{passive:true});
+        timer=setTimeout(unavailable,2900);
+      }else removeEventListener('deviceorientation',orientation);
+    }
+    function unavailable(){
+      if(disposed)return;
+      enabled=waiting=false;failed=true;update();caption();
+      retry=setTimeout(()=>{failed=false;caption()},2850);
+    }
+    async function select(){
+      if(disposed||paused)return;
+      clearTimeout(retry);failed=false;
+      if(enabled){enabled=waiting=false;update();caption();return}
+      if(waiting)return;
+      waiting=true;caption();
+      try{
+        // On Safari the prompt must originate inside this exact tap.
+        if(typeof sensor.requestPermission==='function'&&await sensor.requestPermission()!=='granted'){
+          unavailable();return;
+        }
+        if(disposed||paused){waiting=false;return}
+        enabled=true;update();caption();
+      }catch{unavailable()}
+    }
+    function refresh(){update();caption()}
+    const area=new IntersectionObserver(([entry])=>{seen=entry.isIntersecting;update()});
+    const dialogs=new MutationObserver(update);
+    area.observe(hero);
+    for(const box of [menu,inspection,imprint])dialogs.observe(box,{attributeFilter:['open']});
+    document.addEventListener('visibilitychange',update);
+    button.addEventListener('click',select);caption();
+    return {refresh,dispose(){
+      disposed=true;update();clearTimeout(retry);clearTimeout(timer);
+      document.removeEventListener('visibilitychange',update);button.removeEventListener('click',select);
+      area.disconnect();dialogs.disconnect();button.hidden=true;
+    }};
+  }
+  if(window.EpisodeEntry&&!window.EpisodeEntry.cover)observer.observe(hero);
+  else field.start();
 
   function scatter(u=.5,v=.5,choice) {
     accent = choice ?? (accent+1)%palette.length;
-    field.instance?.scatter(u,v,!paused,accent);
+    field.instance?.scatter(u,v,!paused,accent,choice==null);
     root.style.setProperty('--color',palette[accent]);
     root.classList.toggle('cobalt',accent===1);
     root.style.setProperty('--hue',[0,217,70,312][accent]+'deg');
@@ -366,11 +454,30 @@
     field.instance?.move(u,v);
     wake();
   }
-  toys.addEventListener('pointermove',push);
-  toys.addEventListener('pointerdown',push);
+  let contact=null,lastTap=-1000;
+  toys.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&event.isPrimary){
+      contact={x:event.clientX,y:event.clientY,id:event.pointerId};
+    }
+    push(event);
+  },{passive:true});
+  toys.addEventListener('pointermove',event=>{
+    if(contact&&Math.hypot(event.clientX-contact.x,event.clientY-contact.y)>12)contact=null;
+    push(event);
+  },{passive:true});
+  toys.addEventListener('pointerup',event=>{
+    if(event.pointerType!=='touch')return;
+    if(contact?.id===event.pointerId&&Math.hypot(event.clientX-contact.x,event.clientY-contact.y)<=12){
+      lastTap=performance.now();
+      scatter(...relative(event,toys));
+    }
+    contact=null;resetPointer();
+  },{passive:true});
   toys.addEventListener('pointerleave',resetPointer);
-  toys.addEventListener('pointercancel',resetPointer);
-  toys.addEventListener('click',event=>scatter(...relative(event,toys)));
+  toys.addEventListener('pointercancel',()=>{contact=null;resetPointer()});
+  toys.addEventListener('click',event=>{
+    if(performance.now()-lastTap>580)scatter(...relative(event,toys));
+  });
   toys.addEventListener('keydown',event=>{
     if (event.key==='Enter'||event.key===' ') {event.preventDefault();scatter()}
   });
@@ -497,8 +604,10 @@
     }
     if (field.instance && intersects(heroRect,height)) {
       try {
-        field.instance.render(dt,paused?0:clamp(scrollY/height),!paused);
-        toys.classList.add('ready');
+        field.instance.render(dt,paused?0:clamp(scrollY/height),!paused,elapsed);
+        if(!toys.classList.contains('ready')){
+          toys.classList.add('ready');window.EpisodeEntry?.coverReady?.();primeWave();
+        }
         root.classList.remove('still-hero');
         if (!paused) next=true;
       } catch(error) {field.fallback(error)}
@@ -537,6 +646,7 @@
   window.addEventListener('pagehide',event=>{
     if (event.persisted) return;
     observer.disconnect();
+    clearTimeout(warmTimer);tiltControl?.dispose();
     choreography?.dispose();
     for(const item of stages) {
       item.version++;
